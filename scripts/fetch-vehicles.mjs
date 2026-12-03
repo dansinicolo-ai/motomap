@@ -28,62 +28,47 @@ async function get(url, opts = {}, tries = 4) {
   throw new Error('fallito: ' + url.slice(0, 160));
 }
 
-// 1) Classi radice risolte per etichetta (registrate nel log per verifica)
-async function qid(label) {
-  await sleep(800);
-  let j;
-  try { j = await (await get(`https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&type=item&limit=5&search=${encodeURIComponent(label)}`)).json(); } catch (e) { log.push(`ERR classe ${label}: ${e.message}`); return null; }
-  log.push(`classe "${label}": ${j.search.map(s => `${s.id} ${s.label} — ${s.description ?? ''}`).join(' | ')}`);
-  return j.search.find(s => s.label.toLowerCase() === label.toLowerCase())?.id ?? j.search[0]?.id;
-}
-const roots = {
-  moto: [await qid('motorcycle'), await qid('motorcycle model'), await qid('sport bike'), await qid('cruiser'), await qid('dual-sport motorcycle'), await qid('naked bike'), await qid('touring motorcycle')],
-  scooter: [await qid('motor scooter'), await qid('scooter model'), await qid('maxi scooter')],
-  ciclomotore: [await qid('moped')],
-}.valueOf();
-for (const k of Object.keys(roots)) roots[k] = [...new Set(roots[k].filter(Boolean))];
-log.push('radici: ' + JSON.stringify(roots));
+// 1) Classi (QID verificati per etichetta il 2026-12-03, vedi FETCH_LOG)
+//    Q23866334 motorcycle model · Q23867828 scooter model · Q193234 motor scooter · Q201783 moped
+//    Q1339146 sport motorcycle · Q1141969 cruiser (moto) · Q2036147 dual-sport · Q1964027 naked · Q1338206 touring
+const KIND_OF = { Q23867828: 'scooter', Q193234: 'scooter', Q201783: 'ciclomotore' };
+const ROOTS = ['Q23866334', 'Q23867828', 'Q193234', 'Q201783', 'Q1339146', 'Q1141969', 'Q2036147', 'Q1964027', 'Q1338206', 'Q34493'];
+const roots = { all: ROOTS };
 
-// 2) SPARQL: modelli con foto e costruttore. Tipo dedotto dalla classe radice raggiunta.
-const DISPLACEMENT = 'P1092'; // verificato sotto: se la proprietà non è "displacement" la scartiamo
-const propCheck = await (await get(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=labels&languages=en&ids=${DISPLACEMENT}`)).json();
-const dispLabel = propCheck.entities?.[DISPLACEMENT]?.labels?.en?.value ?? '';
-log.push(`proprietà ${DISPLACEMENT}: ${dispLabel}`);
-const useDisp = /displacement/i.test(dispLabel);
-
+// 2) SPARQL leggere: solo istanze dirette (P31) di ciascuna classe, con foto. Etichette in it/en.
 const models = new Map();
-for (const [kind, ids] of Object.entries(roots)) {
-  const q = `SELECT ?item ?itemLabel ?makerLabel ?image ?start ?end ${useDisp ? '?disp' : ''} WHERE {
-    VALUES ?root { ${ids.map(i => 'wd:' + i).join(' ')} }
-    { ?item wdt:P31/wdt:P279* ?root } UNION { ?item wdt:P279 ?root . FILTER NOT EXISTS { ?x wdt:P279 ?item } }
-    ?item wdt:P18 ?image .
+const rank = { moto: 0, scooter: 1, ciclomotore: 2 };
+for (const root of ROOTS) {
+  const q = `SELECT ?item ?itemLabel ?makerLabel ?image ?start ?end (GROUP_CONCAT(DISTINCT STRAFTER(STR(?sub), "entity/"); separator=",") AS ?subs) WHERE {
+    ?item wdt:P31 wd:${root} ; wdt:P18 ?image .
     OPTIONAL { ?item wdt:P176 ?maker }
     OPTIONAL { ?item wdt:P571 ?start }
     OPTIONAL { ?item wdt:P2669 ?end }
-    ${useDisp ? `OPTIONAL { ?item p:${DISPLACEMENT}/psv:${DISPLACEMENT} [ wikibase:quantityAmount ?disp ; wikibase:quantityUnit wd:Q2329 ] }` : ''}
-    SERVICE wikibase:label { bd:serviceParam wikibase:language "it,en". }
-  } LIMIT 20000`;
+    OPTIONAL { ?item wdt:P279 ?sub }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "it,en". ?item rdfs:label ?itemLabel . ?maker rdfs:label ?makerLabel . }
+  } GROUP BY ?item ?itemLabel ?makerLabel ?image ?start ?end LIMIT 8000`;
   try {
     const j = await (await get('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { headers: { Accept: 'application/sparql-results+json' } })).json();
-    log.push(`${kind}: ${j.results.bindings.length} righe`);
+    log.push(`${root}: ${j.results.bindings.length} righe`);
     for (const b of j.results.bindings) {
       const id = b.item.value.split('/').pop();
       const name = b.itemLabel?.value;
       if (!name || /^Q\d+$/.test(name)) continue;
+      const subs = (b.subs?.value ?? '').split(',');
+      const kind = KIND_OF[root] ?? subs.map(x => KIND_OF[x]).find(Boolean) ?? 'moto';
       const prev = models.get(id);
-      // un modello raggiunto sia come moto sia come scooter resta scooter/ciclomotore (classe più specifica)
-      const rank = { moto: 0, scooter: 1, ciclomotore: 2 };
       if (prev && rank[prev.kind] >= rank[kind]) continue;
       models.set(id, {
         id, name, brand: b.makerLabel?.value && !/^Q\d+$/.test(b.makerLabel.value) ? b.makerLabel.value : null, kind,
-        from: b.start ? Number(b.start.value.slice(0, 4)) : null, to: b.end ? Number(b.end.value.slice(0, 4)) : null,
-        cc: b.disp ? Math.round(Number(b.disp.value)) : null,
+        from: b.start ? Number(b.start.value.slice(0, 4)) : null, to: b.end ? Number(b.end.value.slice(0, 4)) : null, cc: null,
         file: decodeURIComponent(b.image.value.split('/').pop()),
       });
     }
-  } catch (e) { log.push(`ERR sparql ${kind}: ${e.message}`); }
-  await sleep(1500);
+  } catch (e) { log.push(`ERR sparql ${root}: ${e.message}`); }
+  await sleep(2000);
 }
+// cilindrata dal nome quando è scritta nel nome del modello (es. "Honda SH 125"): è un indizio, l'utente la conferma
+for (const m of models.values()) { const mm = m.name.match(/\b(50|80|100|110|125|150|155|160|200|250|300|350|400|450|500|550|600|650|700|750|800|850|900|950|1000|1100|1200|1250|1300)\b/); if (mm) m.cc = Number(mm[1]); }
 log.push(`modelli unici con foto: ${models.size}`);
 
 // 3) Crediti delle foto (autore, licenza) dall'API di Commons, 50 alla volta
