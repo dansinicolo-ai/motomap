@@ -1,2 +1,2 @@
-{ "name": "Motomap", "short_name": "Motomap", "start_url": "./", "display": "standalone", "background_color": "#0b0e13", "theme_color": "#0b0e13", "lang": "it",
+{ "name": "Motomap", "short_name": "Motomap", "start_url": "./", "display": "standalone", "background_color": "#050505", "theme_color": "#050505", "lang": "it",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

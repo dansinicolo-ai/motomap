@@ -1,6 +1,9 @@
 import maplibregl, { type GeoJSONSource, type Map as MLMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/unbounded';
 import './style.css';
+import { startIntro } from './intro';
 import { describeVehicle, fmtHM, localTime, MODE_LABEL, maneuverText, NavigationSession, pointAt, validateProfile, type Confidence, type CuratedRule, type Decision, type LatLon, type Mode, type NoRoute, type Reason, type Route, type VehicleProfile } from '../engine';
 import type { Maneuver } from '../engine/router';
 import { store, type Settings } from './storage';
@@ -40,10 +43,16 @@ const fmtTime = (d: Date) => fmtHM(localTime(d).minutes);
 const DAYS = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
 const fmtWhen = (d: Date) => { const t = localTime(d); return `${DAYS[t.weekday]} ${t.ymd.slice(8)}/${t.ymd.slice(5, 7)}/${t.ymd.slice(0, 4)} ${fmtHM(t.minutes)}`; };
 const CONF: Record<Confidence, string> = { verified: 'Verificato', 'official-dataset': 'Dato ufficiale', secondary: 'Fonte secondaria', uncertain: 'Incerto' };
-const STATUS_COLOR = { deny: 'var(--deny)', uncertain: 'var(--warn)', allow: 'var(--exempt)' };
+/* Ogni stato ha una forma diversa, non solo un colore (WCAG 1.4.1) */
+const STATUS_ICON: Record<'deny' | 'uncertain' | 'allow', string> = {
+  deny: '<svg class="sicon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="var(--state-deny)" stroke-width="2.4"/><path d="M5 10h10" stroke="var(--state-deny)" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  uncertain: '<svg class="sicon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 19 18H1z" fill="var(--state-uncertain)"/><path d="M10 8v4.5M10 15.2v.3" stroke="#090A0C" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  allow: '<svg class="sicon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="var(--state-allow)" stroke-width="2.4"/><path d="m6 10.3 2.7 2.7L14.2 7.5" fill="none" stroke="var(--state-allow)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const STATUS_WORD = { deny: 'Vietato', uncertain: 'Incerto', allow: 'Consentito' };
 
 function toast(msg: string, ms = 3500) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout((t as unknown as { _t: number })._t); (t as unknown as { _t: number })._t = window.setTimeout(() => (t.hidden = true), ms); }
-function applyTheme() { if (settings.theme === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = settings.theme; }
+function applyTheme() { delete document.documentElement.dataset.theme; /* identità unica: dark premium */ }
 function css(v: string) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
 
 /* ---------------- Mappa ---------------- */
@@ -51,7 +60,7 @@ let map: MLMap;
 const markers: Record<string, maplibregl.Marker> = {};
 
 function mapStyle(detailed: boolean): maplibregl.StyleSpecification | string {
-  if (detailed) return 'https://tiles.openfreemap.org/styles/positron';
+  if (detailed) return 'https://tiles.openfreemap.org/styles/dark';
   return { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': css('--map-bg') } }] };
 }
 
@@ -63,14 +72,62 @@ function addLayers() {
       'line-width': ['interpolate', ['linear'], ['zoom'], 12, ['match', ['get', 'hw'], ['primary', 'secondary'], 2, 0.6], 17, ['match', ['get', 'hw'], ['primary', 'secondary'], 14, ['tertiary'], 10, 6]],
     }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
   }
+  map.addImage('hatch-deny', hatch(css('--state-deny')), { pixelRatio: 2 });
   map.addSource('zones', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  map.addLayer({ id: 'zones-fill', type: 'fill', source: 'zones', filter: ['!=', ['get', 'type'], 'AREA_B'], paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.18 } });
-  map.addLayer({ id: 'zones-line', type: 'line', source: 'zones', paint: { 'line-color': ['get', 'color'], 'line-width': ['case', ['==', ['get', 'type'], 'AREA_C'], 3, 1.5], 'line-dasharray': ['case', ['==', ['get', 'type'], 'AREA_B'], ['literal', [2, 2]], ['literal', [1, 0]]] } });
+  const notB: maplibregl.FilterSpecification = ['!=', ['get', 'type'], 'AREA_B'];
+  const width: maplibregl.DataDrivenPropertyValueSpecification<number> = ['case', ['==', ['get', 'type'], 'AREA_C'], 3, ['==', ['get', 'type'], 'AREA_B'], 2.5, 1.4];
+  // stato = colore + motivo: vietata tratteggio diagonale, incerta bordo a trattini, consentita per deroga bordo a puntini
+  map.addLayer({ id: 'zones-fill', type: 'fill', source: 'zones', filter: notB, paint: { 'fill-color': ['get', 'color'], 'fill-opacity': ['match', ['get', 'status'], 'deny', 0.1, 'uncertain', 0.1, 0.04] } });
+  map.addLayer({ id: 'zones-hatch', type: 'fill', source: 'zones', filter: ['all', notB, ['==', ['get', 'status'], 'deny']], paint: { 'fill-pattern': 'hatch-deny', 'fill-opacity': 0.5 } });
+  map.addLayer({ id: 'zones-line', type: 'line', source: 'zones', filter: ['any', ['==', ['get', 'status'], 'deny'], ['==', ['get', 'kind'], 'none']], paint: { 'line-color': ['get', 'color'], 'line-width': width, 'line-opacity': ['match', ['get', 'kind'], 'none', 0.55, 1] } });
+  map.addLayer({ id: 'zones-line-uncertain', type: 'line', source: 'zones', filter: ['==', ['get', 'status'], 'uncertain'], paint: { 'line-color': ['get', 'color'], 'line-width': width, 'line-dasharray': [3, 2] } });
+  map.addLayer({ id: 'zones-line-allow', type: 'line', source: 'zones', filter: ['==', ['get', 'kind'], 'exempt'], paint: { 'line-color': ['get', 'color'], 'line-width': width, 'line-dasharray': [0.6, 1.6] }, layout: { 'line-cap': 'round' } });
   map.addSource('routes', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-  map.addLayer({ id: 'routes-alt', type: 'line', source: 'routes', filter: ['!', ['get', 'sel']], paint: { 'line-color': '#8a94a6', 'line-width': 6, 'line-opacity': 0.55 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
-  map.addLayer({ id: 'routes-casing', type: 'line', source: 'routes', filter: ['get', 'sel'], paint: { 'line-color': '#0b2a66', 'line-width': 11 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
-  map.addLayer({ id: 'routes-sel', type: 'line', source: 'routes', filter: ['get', 'sel'], paint: { 'line-color': ['case', ['==', ['get', 'st'], 'uncertain'], css('--warn'), css('--accent')], 'line-width': 7 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+  const round: maplibregl.LineLayerSpecification['layout'] = { 'line-cap': 'round', 'line-join': 'round' };
+  map.addLayer({ id: 'routes-alt', type: 'line', source: 'routes', filter: ['!', ['get', 'sel']], paint: { 'line-color': css('--route-alt'), 'line-width': 5, 'line-opacity': 0.8 }, layout: round });
+  map.addLayer({ id: 'routes-casing', type: 'line', source: 'routes', filter: ['get', 'sel'], paint: { 'line-color': css('--route-casing'), 'line-width': 12, 'line-opacity-transition': { duration: 300, delay: 0 } }, layout: round });
+  map.addLayer({ id: 'routes-sel', type: 'line', source: 'routes', filter: ['all', ['get', 'sel'], ['!=', ['get', 'st'], 'uncertain']], paint: { 'line-color': css('--route'), 'line-width': 8, 'line-opacity-transition': { duration: 300, delay: 0 } }, layout: round });
+  // tratti incerti: giallo e a trattini, riconoscibili anche senza distinguere i colori
+  map.addLayer({ id: 'routes-uncertain', type: 'line', source: 'routes', filter: ['all', ['get', 'sel'], ['==', ['get', 'st'], 'uncertain']], paint: { 'line-color': css('--state-uncertain'), 'line-width': 7, 'line-dasharray': [1.4, 0.9], 'line-opacity-transition': { duration: 300, delay: 0 } } });
+  map.addSource('route-reveal', { type: 'geojson', lineMetrics: true, data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({ id: 'route-reveal', type: 'line', source: 'route-reveal', paint: { 'line-width': 7, 'line-gradient': revealGradient(0) }, layout: round });
   map.on('click', 'zones-fill', e => { if (!nav) showZone(String(e.features?.[0]?.properties?.id)); });
+}
+
+function hatch(color: string): ImageData {
+  const n = 16, c = document.createElement('canvas'); c.width = c.height = n;
+  const x = c.getContext('2d')!; x.strokeStyle = color; x.lineWidth = 2.2;
+  for (const o of [-n, 0, n]) { x.beginPath(); x.moveTo(o, n); x.lineTo(o + n, 0); x.stroke(); }
+  return x.getImageData(0, 0, n, n);
+}
+
+/* Il percorso appena calcolato si "disegna" dalla partenza all'arrivo (0,8 s), poi resta fermo.
+   Nessun effetto in navigazione: lì conta solo la leggibilità. */
+let revealRaf = 0;
+function revealGradient(p: number): maplibregl.ExpressionSpecification {
+  const red = css('--route') || '#C51F32';
+  if (p <= 0) return ['interpolate', ['linear'], ['line-progress'], 0, 'rgba(0,0,0,0)', 1, 'rgba(0,0,0,0)'];
+  if (p >= 1) return ['interpolate', ['linear'], ['line-progress'], 0, red, 1, red];
+  return ['step', ['line-progress'], red, p, 'rgba(0,0,0,0)'];
+}
+function setSelectedOpacity(o: number) { for (const id of ['routes-casing', 'routes-sel', 'routes-uncertain']) map.setPaintProperty(id, 'line-opacity', o); }
+function revealRoute(coords: LatLon[] | null) {
+  cancelAnimationFrame(revealRaf);
+  const src = map.getSource('route-reveal') as GeoJSONSource | undefined;
+  if (!src) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!coords || nav || reduce) { src.setData({ type: 'FeatureCollection', features: [] }); setSelectedOpacity(1); return; }
+  src.setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords.map(c => [c[1], c[0]]) } });
+  setSelectedOpacity(0);
+  const t0 = performance.now(), dur = 800;
+  const step = () => {
+    const k = Math.min(1, (performance.now() - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    map.setPaintProperty('route-reveal', 'line-gradient', revealGradient(e));
+    if (k < 1) revealRaf = requestAnimationFrame(step);
+    else { setSelectedOpacity(1); setTimeout(() => src.setData({ type: 'FeatureCollection', features: [] }), 320); }
+  };
+  revealRaf = requestAnimationFrame(step);
 }
 
 function initMap() {
@@ -100,18 +157,21 @@ async function refreshZones() {
   const features: GeoJSON.Feature[] = data.zones.map(z => {
     const s = byId.get(z.id)!;
     const exempt = s.status === 'allow' && s.reasons.some(r => r.status === 'allow');
-    const color = s.status === 'deny' ? css('--deny') : s.status === 'uncertain' ? css('--warn') : exempt ? css('--exempt') : css('--muted');
-    return { type: 'Feature', properties: { id: z.id, type: z.type, color, status: s.status }, geometry: { type: 'MultiPolygon', coordinates: z.geometry } };
+    const color = s.status === 'deny' ? css('--state-deny') : s.status === 'uncertain' ? css('--state-uncertain') : exempt ? css('--state-allow') : css('--state-none');
+    const kind = s.status === 'allow' ? (exempt ? 'exempt' : 'none') : s.status;
+    return { type: 'Feature', properties: { id: z.id, type: z.type, color, status: s.status, kind }, geometry: { type: 'MultiPolygon', coordinates: z.geometry } };
   });
   (map.getSource('zones') as GeoJSONSource).setData({ type: 'FeatureCollection', features });
   const counts = { deny: 0, uncertain: 0 };
   st.forEach(s => { if (s.status !== 'allow') counts[s.status]++; });
   $('legend').innerHTML = `<b>Zone per il tuo veicolo</b><div class="small muted">${esc(fmtWhen(at))}</div>
-    <div><span class="sw" style="background:var(--deny)"></span>Vietata ora (${counts.deny})</div>
-    <div><span class="sw" style="background:var(--warn)"></span>Incerta (${counts.uncertain})</div>
-    <div><span class="sw" style="background:var(--exempt)"></span>Consentita per deroga</div>
-    <div><span class="sw" style="background:var(--muted)"></span>Nessuna regola per te ora</div>
-    <div class="small muted">Tocca una zona per le regole e le fonti. Area C: bordo spesso; Area B: tratteggio.</div>`;
+    <div><span class="sw deny"></span>Vietata ora (${counts.deny})</div>
+    <div><span class="sw uncertain"></span>Incerta, a trattini (${counts.uncertain})</div>
+    <div><span class="sw allow"></span>Consentita per deroga, a puntini</div>
+    <div><span class="sw none"></span>Nessuna regola per te ora</div>
+    <div><span class="sw route"></span>Percorso</div>
+    <div><span class="sw route-uncertain"></span>Tratto da verificare</div>
+    <div class="small muted">Tocca una zona per regole e fonti. Area C e Area B hanno il bordo più spesso.</div>`;
 }
 
 function nearestStreet(c: LatLon): string {
@@ -169,7 +229,7 @@ async function computeRoutes() {
   if (r?.ok) fit(r.coords);
 }
 
-function drawRoutes() {
+function drawRoutes(animate = true) {
   const feats: GeoJSON.Feature[] = [];
   for (const m of ['fastest', 'simplest', 'alternative'] as Mode[]) {
     const r = routes[m];
@@ -186,6 +246,8 @@ function drawRoutes() {
   }
   feats.sort((a, b) => Number(a.properties!.sel) - Number(b.properties!.sel));
   (map.getSource('routes') as GeoJSONSource)?.setData({ type: 'FeatureCollection', features: feats });
+  const sel = routes[mode];
+  if (animate) revealRoute(sel?.ok ? sel.coords : null);
 }
 
 function fit(coords: LatLon[]) {
@@ -200,16 +262,16 @@ function sourceLinks(ids: string[]) {
 }
 
 function reasonHtml(r: Reason, blocked = false) {
-  const color = blocked ? 'var(--deny)' : r.status === 'allow' ? 'var(--exempt)' : r.status === 'uncertain' ? 'var(--warn)' : 'var(--deny)';
+  const st = blocked ? 'deny' : r.status;
   const extra = [...(r.assumptions ?? []).map(a => `<li>${esc(a)}</li>`), sourceLinks(r.sourceIds)].join('');
-  return `<details class="notice${blocked ? ' blocked' : ''}"><summary><span class="dot" style="background:${color}"></span><span>${esc(r.text)} <span class="badge b-${r.confidence}">${CONF[r.confidence]}</span></span></summary><ul>${extra}</ul></details>`;
+  return `<details class="notice${blocked ? ' blocked' : ''}"><summary>${STATUS_ICON[st]}<span><span class="sr">${STATUS_WORD[st]}: </span>${esc(r.text)} <span class="badge b-${r.confidence}">${CONF[r.confidence]}</span></span></summary><ul>${extra}</ul></details>`;
 }
 
 function renderRouteSheet() {
   const sheet = $('sheet');
   const tabs = (['fastest', 'simplest', 'alternative'] as Mode[]).map(m => {
     const r = routes[m];
-    const body = r?.ok ? `<b>${fmtMin(r.duration)}</b><span>${fmtDist(r.distance)}${r.uncertainMeters > 0 ? ' · ⚠' : ''}</span>` : `<b>Non disponibile</b><span>&nbsp;</span>`;
+    const body = r?.ok ? `<b>${fmtMin(r.duration)}</b><span>${fmtDist(r.distance)}${r.uncertainMeters > 0 ? ' · <span class="warn-flag" aria-label="con tratti incerti">⚠</span>' : ''}</span>` : `<b>Non disponibile</b><span>&nbsp;</span>`;
     return `<button class="mode${r?.ok ? '' : ' na'}" data-m="${m}" aria-pressed="${m === mode}"><span>${MODE_LABEL[m]}</span>${body}</button>`;
   }).join('');
   const r = routes[mode];
@@ -219,7 +281,7 @@ function renderRouteSheet() {
     const uncertain = r.notices.filter(n => n.status === 'uncertain');
     const allowed = r.notices.filter(n => n.status === 'allow');
     body += `<p class="muted small">Arrivo ${fmtTime(new Date(r.arriveAt))} · tempi stimati su velocità medie urbane, senza traffico in tempo reale</p>`;
-    if (r.uncertainMeters > 0) body += `<p><b style="color:var(--warn)">⚠ ${fmtDist(r.uncertainMeters)} su tratti con regole incerte.</b> <span class="small muted">Non abbiamo una fonte che dimostri se il tuo veicolo può passare. Prova "Alternativo" o verifica la segnaletica.</span></p>`;
+    if (r.uncertainMeters > 0) body += `<p><b class="uncertain-line">⚠ ${fmtDist(r.uncertainMeters)} su tratti con regole incerte</b> (a trattini gialli sulla mappa). <span class="small muted">Non abbiamo una fonte che dimostri se il tuo veicolo può passare. Prova "Alternativo" o verifica la segnaletica.</span></p>`;
     if (r.snap.destinationMeters > 40) body += `<p class="small">🚶 Ultimi ${fmtDist(r.snap.destinationMeters)} a piedi: la destinazione non è raggiungibile con il veicolo.</p>`;
     if (uncertain.length) body += `<h3 class="small muted">Da verificare</h3>${uncertain.map(n => reasonHtml(n)).join('')}`;
     if (allowed.length) body += `<h3 class="small muted">Passaggi consentiti al tuo veicolo (ma non a tutti)</h3>${allowed.map(n => reasonHtml(n)).join('')}`;
@@ -282,6 +344,7 @@ async function startNav(sim: boolean) {
   nav = { session: new NavigationSession(r), sim, simM: 0, rerouting: false };
   $('sheet').hidden = true; $('topbar').hidden = true; $('fabs').hidden = true; $('legend').hidden = true;
   $('nav').hidden = false; $('nav-sim').hidden = !sim; $('nav-detour').hidden = !sim;
+  $('app').classList.add('navigating'); revealRoute(null);
   updateVoiceBtn();
   try { nav.wake = await (navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<WakeLockSentinel> } }).wakeLock?.request('screen'); } catch { /* opzionale */ }
   map.easeTo({ zoom: 17, duration: 0 });
@@ -308,7 +371,7 @@ async function onFix(pos: LatLon, accuracy: number, speedMs: number | null) {
   lastFix = pos;
   const s = nav.session.update({ pos, time: Date.now(), accuracy, speedMs });
   s.speak.forEach(speak);
-  setMarker('me', pos, 'marker-me', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#4f8cff" stroke="#fff" stroke-width="3"/></svg>');
+  setMarker('me', pos, 'marker-me', '<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#090A0C" stroke="#F2F3F4" stroke-width="2.5"/><path d="M14 6.5 20 20l-6-3.2L8 20z" fill="#F04452"/></svg>');
   map.easeTo({ center: [pos[1], pos[0]], duration: nav.sim ? 900 : 500, easing: t => t });
   renderNav(s.next, s.nextIn, s.remaining, s.remainingTime, s.eta, s.speedKmh, s.zoneAhead);
   if (s.arrived) { setTimeout(() => stopNav('Sei arrivato.'), 2500); return; }
@@ -335,7 +398,7 @@ function renderNav(next: Maneuver | null, nextIn: number, remaining: number, rem
   const al = $('nav-alert');
   if (zone) {
     al.hidden = false; al.className = `nav-alert ${zone.status}`;
-    al.textContent = `${zone.zoneLabel} tra ${fmtDist(zone.inMeters)}: ${zone.status === 'allow' ? 'consentita al tuo veicolo' : zone.status === 'uncertain' ? 'regole incerte' : 'vietata'}`;
+    al.innerHTML = `${STATUS_ICON[zone.status as 'deny' | 'uncertain' | 'allow']}<span>${esc(zone.zoneLabel)} tra ${fmtDist(zone.inMeters)}: ${zone.status === 'allow' ? 'consentita al tuo veicolo' : zone.status === 'uncertain' ? 'regole incerte' : 'vietata'}</span>`;
   } else al.hidden = true;
 }
 
@@ -350,6 +413,7 @@ function stopNav(msg?: string) {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   setMarker('me', null, '');
   $('nav').hidden = true; $('sheet').hidden = false; $('topbar').hidden = false; $('fabs').hidden = false;
+  $('app').classList.remove('navigating');
   if (msg) toast(msg);
   if (dest) { store.addHistory({ name: dest.label, c: dest.c }); computeRoutes(); }
 }
@@ -363,7 +427,7 @@ function openProfile(first = false) {
   const p: VehicleProfile = profile ?? { kind: 'scooter', displacementCc: 125, propulsion: 'benzina', stroke: '4T', euro: null, homologation: null, permits: [] };
   const permitZones = data.zones.filter(z => z.permitBased);
   $('modal-card').innerHTML = `
-    <h1>${first ? 'Benvenuto in Motomap' : 'Il tuo veicolo'}</h1>
+    <h1>${first ? 'Benvenuto in Moto<em>map</em>' : 'Il tuo veicolo'}</h1>
     <p class="muted">Calcoliamo solo percorsi consentiti a <b>questo</b> veicolo. Se non conosci un dato scegli "Non so": non lo indoviniamo, segnaliamo le regole che ne dipendono come incerte.</p>
     <h3>Tipo</h3>${seg('kind', [['scooter', 'Scooter'], ['ciclomotore', 'Ciclomotore'], ['moto', 'Moto']], p.kind)}
     <div class="field"><label for="cc">Cilindrata (cc)</label><input id="cc" type="number" inputmode="numeric" min="1" max="3000" value="${p.displacementCc ?? ''}" placeholder="es. 125" /></div>
@@ -378,7 +442,7 @@ function openProfile(first = false) {
     <p class="small muted">Spunta solo le zone per cui hai davvero un'autorizzazione (residente, box, permesso). Dichiarazione tua: l'app non la verifica.</p>
     <div class="permits">${permitZones.map(z => `<label class="check"><input type="checkbox" value="${z.id}" ${p.permits.includes(z.id) ? 'checked' : ''}/> <span>${esc(z.label)}<br><span class="small muted">${esc(z.deroghe ?? '')}</span></span></label>`).join('')}</div>
     ${first ? `<h3>Prima di partire</h3><p class="small">Motomap è un aiuto alla guida, non un parere legale: la segnaletica sul posto prevale sempre. Le regole hanno una fonte e un livello di affidabilità; quando non sappiamo, lo diciamo. I tuoi dati restano su questo dispositivo.</p>` : ''}
-    <p class="small" id="perr" style="color:var(--deny)"></p>
+    <p class="small" id="perr" role="alert" style="color:var(--text-signal)"></p>
     <button class="btn primary" id="psave">${first ? 'Accetto, inizia' : 'Salva'}</button>
     ${first ? '' : '<button class="btn ghost" id="pclose" style="width:100%;margin-top:8px">Annulla</button>'}`;
   const card = $('modal-card');
@@ -412,7 +476,6 @@ function openSettings() {
     <button class="btn danger" id="s-del" style="width:100%">Cancella tutti i miei dati</button>
     <h3>Guida</h3>
     <label class="check"><input type="checkbox" id="s-voice" ${settings.voice ? 'checked' : ''}/> <span>Indicazioni vocali</span></label>
-    ${seg('theme', [['auto', 'Automatico'], ['dark', 'Notte'], ['light', 'Giorno']], settings.theme)}
     <h3>Fonti e copertura</h3>
     <p class="small">Copertura: <b>solo Milano centro</b> (circa ${esc(data.meta.bbox.join(', '))}). Dati stradali OSM del ${esc(String(data.meta.extractedAt).slice(0, 10))}.</p>
     <ul class="small">${sourceLinks(data.sources.map(s => s.id))}</ul>
@@ -420,7 +483,6 @@ function openSettings() {
     <p class="small muted">Non coperti: cantieri e chiusure temporanee, traffico in tempo reale, ZTL non presenti nel dataset del Comune (es. ZTL Isola), deroghe MoVe-In.</p>
     <button class="btn primary" id="s-close">Fatto</button>`;
   const card = $('modal-card');
-  card.querySelectorAll<HTMLElement>('.seg').forEach(s => s.querySelectorAll<HTMLButtonElement>('button').forEach(b => b.onclick = () => { s.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); settings.theme = b.dataset.v as Settings['theme']; store.saveSettings(settings); applyTheme(); }));
   $('s-profile').onclick = () => openProfile();
   ($('s-hist') as HTMLInputElement).onchange = e => { settings.historyEnabled = (e.target as HTMLInputElement).checked; store.saveSettings(settings); };
   ($('s-voice') as HTMLInputElement).onchange = e => { settings.voice = (e.target as HTMLInputElement).checked; store.saveSettings(settings); };
@@ -436,7 +498,7 @@ function showZone(id: string) {
   call<({ id: string } & Decision)[]>({ type: 'zones', vehicle: profile, at: (departure ?? new Date()).toISOString() }).then(st => {
     const d = st.find(s => s.id === id)!;
     const status = d.status === 'deny' ? 'Vietata ora al tuo veicolo' : d.status === 'uncertain' ? 'Regole incerte per il tuo veicolo' : 'Consentita ora al tuo veicolo';
-    $('modal-card').innerHTML = `<h1>${esc(z.label)}</h1><p><b style="color:${STATUS_COLOR[d.status]}">${status}</b> <span class="small muted">· ${esc(fmtWhen(departure ?? new Date()))}</span></p>
+    $('modal-card').innerHTML = `<h1>${esc(z.label)}</h1><p class="row" style="gap:8px">${STATUS_ICON[d.status]}<b>${status}</b> <span class="small muted">· ${esc(fmtWhen(departure ?? new Date()))}</span></p>
       ${d.reasons.map(r => reasonHtml(r)).join('') || '<p class="small muted">Nessuna regola di questa zona riguarda il tuo veicolo in questo momento.</p>'}
       ${z.ordinanza ? `<p class="small">Ordinanza: ${esc(z.ordinanza)}</p>` : ''}${z.deroghe ? `<p class="small">Deroghe (testo del Comune): "${esc(z.deroghe)}"</p>` : ''}${z.note ? `<p class="small">Note: ${esc(z.note)}</p>` : ''}
       <button class="btn primary" id="zclose">Chiudi</button>`;
@@ -445,14 +507,17 @@ function showZone(id: string) {
   });
 }
 
-function renderChip() { $('vehicle-chip').textContent = profile ? `🛵 ${describeVehicle(profile)}` : 'Configura il veicolo'; }
+function renderChip() { $('vehicle-chip').textContent = profile ? describeVehicle(profile) : 'Configura il veicolo'; }
 
 /* ---------------- Avvio ---------------- */
 async function main() {
   applyTheme();
+  const intro = startIntro($('loading'));
+  introRef = intro;
+  intro.setProgress(0.85);
   data = await call<InitData>({ type: 'init', base: new URL(import.meta.env.BASE_URL, location.href).href });
-  $('loading').hidden = true;
   initMap();
+  await intro.done();
   renderChip();
   if (!profile || !settings.disclaimerAccepted) openProfile(true);
   const q = $('q') as HTMLInputElement;
@@ -480,5 +545,6 @@ async function main() {
   };
   setInterval(() => { if (!nav && !departure) refreshZones(); }, 60000);
 }
-main().catch(e => { $('loading').innerHTML = `<p>Errore nel caricamento dei dati: ${esc(String(e.message ?? e))}</p>`; });
+let introRef: ReturnType<typeof startIntro> | null = null;
+main().catch(e => { const msg = `Errore nel caricamento dei dati: ${String(e.message ?? e)}`; if (introRef) introRef.fail(msg); else $('loading').textContent = msg; });
 void lastFix;

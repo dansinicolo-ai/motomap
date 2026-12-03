@@ -1,0 +1,86 @@
+/* =========================================================================
+   Motomap Design System — Dark Premium / Racing Red
+   Livello 1: primitivi (palette ufficiale). Non usarli direttamente nei componenti.
+   Livello 2: token semantici. I componenti usano solo questi.
+   Contrasti misurati (WCAG 2.2): vedi docs/design-system.md
+   ========================================================================= */
+:root {
+  /* --- Primitivi --- */
+  --c-black-900: #090A0C;   /* Background */
+  --c-black-800: #141619;   /* Surface */
+  --c-black-700: #202428;   /* Elevated surface */
+  --c-grey-600:  #30363C;   /* Borders (solo decorativi, 1.5:1) */
+  --c-grey-500:  #6B737B;   /* Bordi dei controlli, ≥3:1 su tutte le superfici */
+  --c-grey-300:  #A4AAB0;   /* Testo secondario */
+  --c-grey-50:   #F2F3F4;   /* Testo primario */
+  --c-red-900:   #5C1018;   /* Deep Burgundy */
+  --c-red-700:   #8E1725;   /* Dark Crimson */
+  --c-red-500:   #C51F32;   /* Primary Racing Red */
+  --c-red-400:   #F04452;   /* Accent Signal Red (con moderazione) */
+  --c-green-500: #35B982;   /* Success */
+  --c-amber-500: #E7A63A;   /* Warning */
+
+  /* --- Superfici (profondità per strati, non per ombre) --- */
+  --bg: var(--c-black-900);
+  --surface-1: var(--c-black-800);
+  --surface-2: var(--c-black-700);
+  --surface-scrim: rgba(9, 10, 12, .72);
+  --surface-glass: rgba(20, 22, 25, .9);
+  --border: var(--c-grey-600);
+  --border-control: var(--c-grey-500);
+  --border-brand: var(--c-red-700);
+
+  /* --- Testo --- */
+  --text: var(--c-grey-50);              /* 16.3:1 su surface-1 */
+  --text-2: var(--c-grey-300);           /* 7.7:1 su surface-1, 6.7:1 su surface-2 */
+  --text-on-brand: var(--c-grey-50);     /* 5.2:1 su racing red, 8.2:1 su crimson */
+  --text-on-warning: var(--c-black-900); /* 9.4:1 */
+  --text-signal: var(--c-red-400);       /* testo rosso: solo su bg/surface-1 (≥4.9:1) */
+
+  /* --- Brand e azioni --- */
+  --brand: var(--c-red-500);
+  --brand-hover: #D42638;
+  --brand-pressed: var(--c-red-700);
+  --brand-subtle: var(--c-red-900);      /* fondo di elementi selezionati */
+  --signal: var(--c-red-400);            /* indicatori puntuali: posizione, focus, svolta */
+  --focus-ring: var(--c-red-400);
+
+  /* --- Stati (sempre accompagnati da icona, testo o motivo) --- */
+  --state-deny: var(--c-red-500);
+  --state-uncertain: var(--c-amber-500);
+  --state-allow: var(--c-green-500);
+  --state-none: var(--c-grey-300);
+  --success: var(--c-green-500);
+  --warning: var(--c-amber-500);
+
+  /* --- Mappa --- */
+  --map-bg: #0C0D10;
+  --road-minor: #1C1F23;
+  --road-major: #2A2F35;
+  --road-main: #3B4148;
+  --route: var(--c-red-400);         /* il percorso: l'unico uso esteso del rosso acceso */
+  --route-casing: var(--c-black-900);
+  --route-alt: #59616A;
+
+  /* --- Tipografia --- */
+  --font-display: "Unbounded Variable", "Arial Black", system-ui, sans-serif;
+  --font-text: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fs-caption: 11px; --fs-small: 13px; --fs-body: 16px; --fs-lead: 18px; --fs-title: 20px; --fs-h1: 26px; --fs-nav: 40px;
+  --tracking-caps: .12em;
+
+  /* --- Spazi, raggi, elevazione --- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 26px; --r-pill: 999px;
+  --elev-1: 0 1px 0 rgba(255,255,255,.04) inset, 0 6px 18px rgba(0,0,0,.35);
+  --elev-2: 0 1px 0 rgba(255,255,255,.05) inset, 0 12px 32px rgba(0,0,0,.45);
+  --tap: 48px;   /* area minima di tocco (con guanti: 56px sulle azioni principali) */
+  --tap-lg: 56px;
+
+  /* --- Movimento --- */
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --ease-in: cubic-bezier(.7, 0, .84, 0);
+  --dur-1: .18s; --dur-2: .32s; --dur-3: .6s;
+
+  color-scheme: dark;
+  font-family: var(--font-text);
+}
