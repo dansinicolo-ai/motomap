@@ -1,6 +1,6 @@
 // Costruisce i dati statici dell'MVP a partire dai dati grezzi in data/raw
 // (scaricati dalla GitHub Action "fetch-raw-data", branch data-snapshots).
-//   public/data/milano-centro.osm.json  rete stradale compatta (© OpenStreetMap contributors, ODbL)
+//   public/data/milano.osm.json  rete stradale compatta (© OpenStreetMap contributors, ODbL)
 //   public/data/zones-milano.json       zone dal dataset ufficiale AMAT/Comune di Milano (CC BY)
 //   public/data/rules-milano.json       regole redatte a mano (data/rules)
 //   public/data/sources.json            fonti
@@ -45,10 +45,10 @@ try {
 } catch { console.warn('ATTENZIONE: divieti di svolta OSM non disponibili, il grafo non li applicherà'); }
 
 const extract = {
-  meta: { source: 'OpenStreetMap (Overpass API)', license: 'ODbL 1.0 – © OpenStreetMap contributors', bbox: [45.444, 9.158, 45.486, 9.223], extractedAt: osm.osm3s?.timestamp_osm_base ?? 'sconosciuta', turnRestrictions: restrictions.length },
+  meta: { source: 'OpenStreetMap (Overpass API)', license: 'ODbL 1.0 – © OpenStreetMap contributors', bbox: [45.386, 9.04, 45.537, 9.279], extractedAt: osm.osm3s?.timestamp_osm_base ?? 'sconosciuta', turnRestrictions: restrictions.length },
   nodes, ways, restrictions,
 };
-await writeFile('public/data/milano-centro.osm.json', JSON.stringify(extract));
+await writeFile('public/data/milano.osm.json', JSON.stringify(extract));
 
 // 2) Zone AMAT
 const ds = JSON.parse(await readFile(`${RAW}/milano/ds51_trafficotrasporti_aree_pedonali_ztl__ds51_disciplina_aree.geojson.geojson`, 'utf8'));
@@ -73,3 +73,12 @@ await writeFile('public/data/rules-milano.json', await readFile('data/rules/mila
 await writeFile('public/data/sources.json', await readFile('data/sources.json'));
 
 console.log(`strade: ${ways.length} vie, ${Object.keys(nodes).length} nodi, ${restrictions.length} divieti di svolta; zone: ${zones.length}`);
+
+// Catalogo veicoli (Wikidata + Commons), se presente nella snapshot
+import { cp } from 'node:fs/promises';
+if (existsSync(`${RAW}/vehicles/catalog.json`)) {
+  await mkdir('public/vehicles', { recursive: true });
+  await cp(`${RAW}/vehicles`, 'public/vehicles', { recursive: true, filter: f => !f.endsWith('FETCH_LOG.txt') });
+  const cat = JSON.parse(await readFile('public/vehicles/catalog.json', 'utf8'));
+  console.log(`catalogo veicoli: ${cat.models.length} modelli`);
+}

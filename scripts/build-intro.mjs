@@ -1,6 +1,6 @@
 // Costruisce public/data/intro-milano.bin: geometria leggera per l'apertura 3D.
 // Solo estetica: NON è usata dal motore di navigazione.
-//   - strade (da public/data/milano-centro.osm.json, © OpenStreetMap contributors, ODbL)
+//   - strade (da public/data/milano.osm.json, © OpenStreetMap contributors, ODbL)
 //   - perimetro di Area C (da public/data/zones-milano.json, Comune di Milano/AMAT, CC BY)
 //   - edifici, se presenti in data/raw/osm-milano-centro-buildings.json (© OSM, ODbL).
 //     Altezza: tag height, altrimenti building:levels × 3,3 m, altrimenti 18 m (stima per il centro).
@@ -24,7 +24,7 @@ const D = P(...DUOMO);
 const CLS = { primary: 0, trunk: 0, primary_link: 0, secondary: 1, secondary_link: 1, tertiary: 2, tertiary_link: 2, unclassified: 3, residential: 3, living_street: 3, pedestrian: 4 };
 const clamp16 = v => Math.max(-32767, Math.min(32767, Math.round(v)));
 
-const osm = JSON.parse(await readFile('public/data/milano-centro.osm.json', 'utf8'));
+const osm = JSON.parse(await readFile('public/data/milano.osm.json', 'utf8'));
 const segs = [], cls = [];
 for (const w of osm.ways) {
   const c = CLS[w.tags.highway];

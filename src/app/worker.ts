@@ -49,7 +49,7 @@ type Msg =
 
 async function init(base: string) {
   const [osm, zones, rules, sources] = await Promise.all(
-    ['milano-centro.osm.json', 'zones-milano.json', 'rules-milano.json', 'sources.json'].map(f => fetch(`${base}data/${f}`).then(r => r.json())),
+    ['milano.osm.json', 'zones-milano.json', 'rules-milano.json', 'sources.json'].map(f => fetch(`${base}data/${f}`).then(r => r.json())),
   );
   curated = (rules as { rules: CuratedRule[] }).rules;
   g = buildGraph(osm as OsmExtract, prepareZones((zones as { zones: Zone[] }).zones));

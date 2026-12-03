@@ -25,6 +25,10 @@ export interface VehicleProfile {
   permits: string[];
   /** Facoltativa, conservata solo sul dispositivo e mai usata dal routing. */
   plate?: string;
+  /** Modello scelto dal catalogo (Wikidata). Solo per riconoscere il veicolo: il routing usa i campi sopra. */
+  model?: { id: string; name: string; brand: string | null; img?: { s: number; i: number } };
+  /** Nome libero del veicolo nel garage. */
+  nickname?: string;
 }
 
 /** Livello di affidabilità di una regola, mostrato all'utente. */

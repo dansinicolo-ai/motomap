@@ -6,19 +6,21 @@
 //   FETCH_LOG.txt
 // Licenze: dati Wikidata CC0; ogni foto ha la sua licenza (salvata in catalog.json e mostrata nell'app).
 import { writeFile, mkdir } from 'node:fs/promises';
+import * as require_fs from 'node:fs';
 import sharp from 'sharp';
 
 const OUT = 'data/raw/vehicles';
 await mkdir(OUT, { recursive: true });
 const UA = { 'User-Agent': 'MotomapDataBot/0.1 (open data pipeline; contact via github.com/dansinicolo-ai)' };
 const log = [];
+process.on('exit', () => { try { require_fs.writeFileSync(`${OUT}/FETCH_LOG.txt`, log.join('\n') + '\n'); } catch { /* */ } });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function get(url, opts = {}, tries = 4) {
   for (let i = 0; i < tries; i++) {
     try {
       const r = await fetch(url, { ...opts, headers: { ...UA, ...(opts.headers || {}) } });
       log.push(`${new Date().toISOString()} ${r.status} ${url.slice(0, 160)}`);
-      if (r.status === 429 || r.status >= 500) { await sleep(2000 * (i + 1)); continue; }
+      if (r.status === 429 || r.status >= 500) { const ra = Number(r.headers.get('retry-after')) || 0; await sleep(Math.max(ra * 1000, 3000 * (i + 1))); continue; }
       if (!r.ok) throw new Error(`${r.status}`);
       return r;
     } catch (e) { log.push(`ERR ${e.message} ${url.slice(0, 160)}`); await sleep(1500 * (i + 1)); }
@@ -28,7 +30,9 @@ async function get(url, opts = {}, tries = 4) {
 
 // 1) Classi radice risolte per etichetta (registrate nel log per verifica)
 async function qid(label) {
-  const j = await (await get(`https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&type=item&limit=5&search=${encodeURIComponent(label)}`)).json();
+  await sleep(800);
+  let j;
+  try { j = await (await get(`https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&type=item&limit=5&search=${encodeURIComponent(label)}`)).json(); } catch (e) { log.push(`ERR classe ${label}: ${e.message}`); return null; }
   log.push(`classe "${label}": ${j.search.map(s => `${s.id} ${s.label} — ${s.description ?? ''}`).join(' | ')}`);
   return j.search.find(s => s.label.toLowerCase() === label.toLowerCase())?.id ?? j.search[0]?.id;
 }

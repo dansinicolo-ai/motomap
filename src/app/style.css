@@ -182,3 +182,24 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .navigating .sheet, .navigating .sheet > *, .navigating .toast { animation: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Garage e catalogo modelli ---------- */
+.thumb { display: inline-grid; place-items: center; width: 64px; height: 48px; border-radius: 8px; background-color: var(--surface-2); background-repeat: no-repeat; border: 1px solid var(--border); flex: none; color: var(--text-2); }
+.thumb.mini { width: 28px; height: 21px; border-radius: 5px; }
+.thumb.mini .ico { width: 14px; height: 14px; }
+.chip .thumb.mini { margin: 0 2px 0 -6px; }
+.chip:has(.thumb)::before { display: none; }
+.vrow { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: var(--r-md); }
+.vrow > span:not(.thumb):not(.vactions) { flex: 1; min-width: 0; }
+.vrow b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vrow small { display: block; color: var(--text-2); font-size: var(--fs-small); }
+.vrow.selected { background: var(--brand-subtle); box-shadow: inset 3px 0 0 var(--brand); }
+.vactions { display: flex; align-items: center; gap: 6px; }
+.vactions .btn { min-height: 40px; padding: 0 12px; font-size: 14px; }
+.mresults, .garage { list-style: none; margin: 8px 0 0; padding: 0; max-height: 320px; overflow: auto; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg); }
+.garage { max-height: none; }
+.mresults li { cursor: pointer; border-bottom: 1px solid var(--border); border-radius: 0; }
+.mresults li:hover { background: var(--surface-2); }
+.mresults li.muted { padding: 12px; cursor: default; }
+.model-picked:empty { display: none; }
+.model-picked { margin-bottom: 4px; }

@@ -6,7 +6,8 @@ import './style.css';
 import { startIntro } from './intro';
 import { describeVehicle, fmtHM, localTime, MODE_LABEL, maneuverText, NavigationSession, pointAt, validateProfile, type Confidence, type CuratedRule, type Decision, type LatLon, type Mode, type NoRoute, type Reason, type Route, type VehicleProfile } from '../engine';
 import type { Maneuver } from '../engine/router';
-import { store, type Settings } from './storage';
+import { store, type Settings, type SavedRoute } from './storage';
+import { loadCatalog, searchCatalog, thumbHtml, kindLabel, type CatalogModel } from './catalog';
 
 /* ---------------- Worker ---------------- */
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
@@ -193,7 +194,7 @@ function search(q: string) {
   const favs = store.favorites().filter(f => norm(f.name).includes(n));
   const items = [...favs.map(f => ({ name: f.name, c: f.c, fav: true })), ...hits.map(h => ({ ...h, fav: false }))];
   ul.innerHTML = items.length ? items.map((h, i) => `<li role="option" data-i="${i}">${h.fav ? '★ ' : ''}${esc(h.name)}<small>${h.fav ? 'Preferito' : 'Milano'}</small></li>`).join('')
-    : `<li class="muted">Nessuna via trovata nell'area coperta (Milano centro).</li>`;
+    : `<li class="muted">Nessuna via trovata nell'area coperta (Comune di Milano).</li>`;
   ul.hidden = false;
   ul.querySelectorAll('li[data-i]').forEach(li => li.addEventListener('click', () => {
     const h = items[Number((li as HTMLElement).dataset.i)];
@@ -202,10 +203,43 @@ function search(q: string) {
   }));
 }
 
+/* Percorsi salvati, preferiti e ultime destinazioni (tutto sul dispositivo) */
+function showSaved() {
+  const rs = store.routes(), f = store.favorites(), h = store.history();
+  type Item = { label: string; sub: string; go: () => void };
+  const items: Item[] = [
+    ...rs.map(r => ({ label: r.name, sub: `Percorso salvato · ${MODE_LABEL[r.mode]} · ${r.from ? 'da ' + r.from.name : 'dalla tua posizione'} · ultima volta ${r.lastKm.toFixed(1).replace('.', ',')} km`, go: () => openSavedRoute(r) })),
+    ...f.map(x => ({ label: x.name, sub: 'Preferito', go: () => setDest(x.c, x.name) })),
+    ...h.filter(x => !rs.some(r => r.to.name === x.name)).map(x => ({ label: x.name, sub: 'Recente', go: () => setDest(x.c, x.name) })),
+  ];
+  if (!items.length) return;
+  const ul = $('results');
+  ul.innerHTML = items.map((x, i) => `<li data-j="${i}">${esc(x.label)}<small>${esc(x.sub)}</small></li>`).join('');
+  ul.hidden = false;
+  ul.querySelectorAll<HTMLElement>('li').forEach(li => li.onclick = () => { ul.hidden = true; ($('q') as HTMLInputElement).blur(); items[Number(li.dataset.j)].go(); });
+}
+async function openSavedRoute(r: SavedRoute) {
+  mode = r.mode;
+  if (r.from) { origin = { c: r.from.c, label: r.from.name, gps: false }; setMarker('origin', origin.c, 'marker-origin'); }
+  else origin = null; // ricalcola dalla posizione attuale
+  await setDest(r.to.c, r.to.name);
+}
+
 /* ---------------- Percorso ---------------- */
+function inCoverage(c: LatLon) { const [a, b, cc, d] = data.meta.bbox; return c[0] >= a && c[0] <= cc && c[1] >= b && c[1] <= d; }
+function gpsFix(timeout = 8000): Promise<LatLon | null> {
+  if (!('geolocation' in navigator)) return Promise.resolve(null);
+  return new Promise(res => navigator.geolocation.getCurrentPosition(p => res([p.coords.latitude, p.coords.longitude]), () => res(null), { enableHighAccuracy: true, timeout, maximumAge: 15000 }));
+}
+/** Partenza: la tua posizione se il GPS risponde ed è nell'area coperta, altrimenti una partenza di prova dichiarata. */
 async function ensureOrigin(): Promise<void> {
   if (origin) return;
-  origin = { c: DEFAULT_ORIGIN, label: 'Porta Garibaldi (partenza di prova)', gps: false };
+  const fix = await gpsFix();
+  if (fix && inCoverage(fix)) { origin = { c: fix, label: 'La tua posizione', gps: true }; }
+  else {
+    origin = { c: DEFAULT_ORIGIN, label: 'Porta Garibaldi (partenza di prova)', gps: false };
+    toast(fix ? 'Sei fuori dall\'area coperta: uso una partenza di prova.' : 'Posizione non disponibile: uso una partenza di prova.');
+  }
   setMarker('origin', origin.c, 'marker-origin');
 }
 
@@ -296,14 +330,18 @@ function renderRouteSheet() {
     <div class="small muted">Da: ${esc(origin!.label)}</div></div><button class="iconbtn" id="close-route" aria-label="Chiudi">✕</button></div>
     <div class="when small"><span class="muted">Partenza</span><input type="datetime-local" id="dep" value="${toLocalInput(at)}" /><button class="btn ghost" id="dep-now" style="min-height:44px">Adesso</button></div>
     <div class="modes">${tabs}</div>${body}
-    <div class="row" style="margin-top:12px"><button class="btn ghost" id="fav" aria-label="Salva nei preferiti">★</button><button class="btn primary" id="go" ${r?.ok ? '' : 'disabled'}>Avvia</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="fav" aria-label="Salva questo percorso" title="Salva percorso"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button><button class="btn primary" id="go" ${r?.ok ? '' : 'disabled'}>Avvia</button></div>
     <button class="btn ghost" id="sim" style="width:100%;margin-top:8px" ${r?.ok ? '' : 'disabled'}>Simula la guida (senza GPS)</button>`;
   document.documentElement.style.setProperty('--sheet-h', `${sheet.offsetHeight}px`);
   sheet.querySelectorAll<HTMLButtonElement>('.mode').forEach(b => b.onclick = () => { mode = b.dataset.m as Mode; drawRoutes(); renderRouteSheet(); });
   $('close-route').onclick = clearRoute;
   $('go').onclick = () => startNav(false);
   $('sim').onclick = () => startNav(true);
-  $('fav').onclick = () => { const f = store.favorites(); if (!f.some(x => x.name === dest!.label)) store.saveFavorites([{ name: dest!.label, c: dest!.c }, ...f].slice(0, 20)); toast('Salvato nei preferiti, solo su questo dispositivo.'); };
+  $('fav').onclick = () => {
+    if (!r?.ok) return;
+    store.saveRoute({ id: String(Date.now()), name: dest!.label, from: origin!.gps ? null : { name: origin!.label, c: origin!.c }, to: { name: dest!.label, c: dest!.c }, mode, savedAt: new Date().toISOString(), lastKm: r.distance / 1000, lastMin: Math.round(r.duration / 60) });
+    toast('Percorso salvato su questo telefono. Lo ritrovi toccando la ricerca.');
+  };
   ($('dep') as HTMLInputElement).onchange = e => { const v = (e.target as HTMLInputElement).value; departure = v ? fromLocalInput(v) : null; refreshZones(); computeRoutes(); };
   $('dep-now').onclick = () => { departure = null; refreshZones(); computeRoutes(); };
   const ua = document.getElementById('use-allowed');
@@ -424,12 +462,19 @@ function seg(name: string, options: [string, string][], value: string) {
   return `<div class="seg" data-name="${name}">${options.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${v === value}">${l}</button>`).join('')}</div>`;
 }
 
-function openProfile(first = false) {
-  const p: VehicleProfile = profile ?? { kind: 'scooter', displacementCc: 125, propulsion: 'benzina', stroke: '4T', euro: null, homologation: null, permits: [] };
+function openProfile(first = false, asNew = false) {
+  const p: VehicleProfile = (!asNew && profile) ? profile : { kind: 'scooter', displacementCc: 125, propulsion: 'benzina', stroke: '4T', euro: null, homologation: null, permits: [] };
+  let model = p.model;
   const permitZones = data.zones.filter(z => z.permitBased);
   $('modal-card').innerHTML = `
-    <h1>${first ? 'Benvenuto in Moto<em>map</em>' : 'Il tuo veicolo'}</h1>
+    <h1>${first ? 'Benvenuto in Moto<em>map</em>' : asNew ? 'Nuovo veicolo' : 'Il tuo veicolo'}</h1>
     <p class="muted">Calcoliamo solo percorsi consentiti a <b>questo</b> veicolo. Se non conosci un dato scegli "Non so": non lo indoviniamo, segnaliamo le regole che ne dipendono come incerte.</p>
+    <h3>Modello</h3>
+    <div id="model-picked" class="model-picked"></div>
+    <div class="field"><label for="msearch">Cerca il tuo modello</label><input id="msearch" type="search" autocomplete="off" placeholder="es. Honda SH 125, Vespa, Piaggio Liberty" /></div>
+    <ul id="mresults" class="mresults" hidden></ul>
+    <p class="small muted" id="mnote">Il modello serve a riconoscere il tuo mezzo: tipo e cilindrata si compilano da soli se noti. Classe Euro e motore vanno controllati sul libretto, perché lo stesso modello cambia negli anni.</p>
+    <div class="field"><label for="nick">Nome nel garage (facoltativo)</label><input id="nick" autocomplete="off" value="${esc(p.nickname ?? '')}" placeholder="es. Lo scooter di tutti i giorni" /></div>
     <h3>Tipo</h3>${seg('kind', [['scooter', 'Scooter'], ['ciclomotore', 'Ciclomotore'], ['moto', 'Moto']], p.kind)}
     <div class="field"><label for="cc">Cilindrata (cc)</label><input id="cc" type="number" inputmode="numeric" min="1" max="3000" value="${p.displacementCc ?? ''}" placeholder="es. 125" /></div>
     <h3>Alimentazione</h3>${seg('propulsion', [['benzina', 'Benzina'], ['elettrico', 'Elettrico'], ['ibrido', 'Ibrido'], ['diesel', 'Diesel']], p.propulsion)}
@@ -455,36 +500,90 @@ function openProfile(first = false) {
       kind: val('kind') as VehicleProfile['kind'], displacementCc: cc ? Number(cc) : null, propulsion: val('propulsion') as VehicleProfile['propulsion'],
       stroke: (val('stroke') || null) as VehicleProfile['stroke'], euro: val('euro') === '' ? null : Number(val('euro')), homologation: (val('homologation') || null) as VehicleProfile['homologation'],
       permits: [...card.querySelectorAll<HTMLInputElement>('.permits input:checked')].map(i => i.value), plate: ($('plate') as HTMLInputElement).value || undefined,
+      model, nickname: ($('nick') as HTMLInputElement).value.trim() || undefined,
     };
     const errs = validateProfile(np);
     if (errs.length) { $('perr').textContent = errs.join(' '); return; }
-    profile = np; store.saveProfile(np);
+    profile = np; store.saveProfile(np, asNew);
     if (first) { settings.disclaimerAccepted = true; store.saveSettings(settings); }
     $('modal').hidden = true; renderChip(); refreshZones(); if (dest) computeRoutes();
   };
   document.getElementById('pclose')?.addEventListener('click', () => ($('modal').hidden = true));
+  // scelta del modello dal catalogo
+  const setSeg = (n: string, v: string) => card.querySelectorAll<HTMLButtonElement>(`.seg[data-name="${n}"] button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  const renderPicked = () => {
+    $('model-picked').innerHTML = model ? `<div class="vrow selected">${thumbHtml(base(), model.img)}<span><b>${esc(model.name)}</b><small>${esc(model.brand ?? '')}</small></span><button class="iconbtn" id="mclear" aria-label="Togli modello">✕</button></div>` : '';
+    document.getElementById('mclear')?.addEventListener('click', () => { model = undefined; renderPicked(); });
+  };
+  renderPicked();
+  const ms = $('msearch') as HTMLInputElement, mr = $('mresults');
+  let found: CatalogModel[] = [];
+  ms.oninput = async () => {
+    const cat = await loadCatalog(base());
+    if (!cat) { mr.hidden = false; mr.innerHTML = '<li class="muted">Catalogo non disponibile su questa versione: compila i campi qui sotto.</li>'; return; }
+    found = searchCatalog(cat, ms.value, 30);
+    mr.hidden = !ms.value.trim();
+    mr.innerHTML = found.length ? found.map((m, i) => `<li data-i="${i}" class="vrow">${thumbHtml(base(), m.img)}<span><b>${esc(m.name)}</b><small>${esc([m.brand, kindLabel(m.kind), m.cc ? m.cc + ' cc' : '', m.from ? (m.to ? `${m.from}–${m.to}` : `dal ${m.from}`) : ''].filter(Boolean).join(' · '))}</small></span></li>`).join('')
+      : '<li class="muted">Nessun modello trovato. Puoi compilare i campi a mano.</li>';
+    mr.querySelectorAll<HTMLElement>('li[data-i]').forEach(li => li.onclick = () => {
+      const m = found[Number(li.dataset.i)];
+      model = { id: m.id, name: m.name, brand: m.brand, img: m.img };
+      setSeg('kind', m.kind);
+      if (m.cc) ($('cc') as HTMLInputElement).value = String(m.cc);
+      if (m.kind === 'ciclomotore') setSeg('homologation', 'L1e');
+      ms.value = ''; mr.hidden = true; renderPicked();
+    });
+  };
   $('modal').hidden = false;
 }
+
+/* Garage: più veicoli, uno attivo */
+function openGarage() {
+  const g = store.garage();
+  $('modal-card').innerHTML = `<h1>Il mio garage</h1>
+    <p class="muted">Il percorso si calcola per il veicolo attivo. Tutto resta su questo telefono.</p>
+    <ul class="garage">${g.vehicles.map((v, i) => `<li class="vrow${i === g.active ? ' selected' : ''}">${thumbHtml(base(), v.model?.img)}
+      <span><b>${esc(v.nickname || (v.model ? v.model.name : describeVehicle(v)))}</b><small>${esc(describeVehicle(v))}</small></span>
+      <span class="vactions">${i === g.active ? '<span class="caps">Attivo</span>' : `<button class="btn ghost" data-use="${i}">Usa</button>`}
+      <button class="iconbtn" data-edit="${i}" aria-label="Modifica">✎</button>${g.vehicles.length > 1 ? `<button class="iconbtn" data-del="${i}" aria-label="Elimina">✕</button>` : ''}</span></li>`).join('')}</ul>
+    <button class="btn ghost" id="g-add" style="width:100%;margin-top:12px">+ Aggiungi un veicolo</button>
+    <button class="btn primary" id="g-close" style="margin-top:8px">Fatto</button>`;
+  const card = $('modal-card');
+  const activate = (i: number) => { const gg = store.garage(); gg.active = i; store.saveGarage(gg); profile = store.profile(); renderChip(); refreshZones(); if (dest) computeRoutes(); };
+  card.querySelectorAll<HTMLElement>('[data-use]').forEach(b => b.onclick = () => { activate(Number(b.dataset.use)); openGarage(); });
+  card.querySelectorAll<HTMLElement>('[data-edit]').forEach(b => b.onclick = () => { activate(Number(b.dataset.edit)); openProfile(); });
+  card.querySelectorAll<HTMLElement>('[data-del]').forEach(b => b.onclick = () => {
+    if (b.dataset.armed) { const gg = store.garage(); const i = Number(b.dataset.del); gg.vehicles.splice(i, 1); if (gg.active >= i) gg.active = Math.max(0, gg.active - 1); store.saveGarage(gg); profile = store.profile(); renderChip(); refreshZones(); openGarage(); }
+    else { b.dataset.armed = '1'; b.textContent = 'Sicuro?'; }
+  });
+  $('g-add').onclick = () => openProfile(false, true);
+  $('g-close').onclick = () => ($('modal').hidden = true);
+  $('modal').hidden = false;
+}
+const base = () => new URL(import.meta.env.BASE_URL, location.href).href;
 
 function openSettings() {
   $('modal-card').innerHTML = `
     <h1>Impostazioni</h1>
-    <button class="btn ghost" id="s-profile" style="width:100%">Modifica veicolo · ${esc(profile ? describeVehicle(profile) : '')}</button>
+    <button class="btn ghost" id="s-profile" style="width:100%">Il mio garage · ${esc(profile ? (profile.nickname || profile.model?.name || describeVehicle(profile)) : '')}</button>
+    <h3>Percorsi salvati</h3>
+    ${store.routes().length ? `<ul class="garage">${store.routes().map(r => `<li class="vrow"><span><b>${esc(r.name)}</b><small>${esc(MODE_LABEL[r.mode])} · ${r.from ? 'da ' + esc(r.from.name) : 'dalla tua posizione'} · salvato il ${esc(new Date(r.savedAt).toLocaleDateString('it-IT'))}</small></span><button class="iconbtn" data-rdel="${esc(r.id)}" aria-label="Elimina percorso">✕</button></li>`).join('')}</ul>` : '<p class="small muted">Nessuno. Salvali dal pannello del percorso con il segnalibro.</p>'}
     <h3>Privacy</h3>
-    <label class="check"><input type="checkbox" id="s-hist" ${settings.historyEnabled ? 'checked' : ''}/> <span>Ricorda le ultime destinazioni<br><span class="small muted">Disattivato di default. Solo su questo dispositivo.</span></span></label>
+    <label class="check"><input type="checkbox" id="s-hist" ${settings.historyEnabled ? 'checked' : ''}/> <span>Ricorda le ultime destinazioni<br><span class="small muted">Solo su questo dispositivo. Puoi spegnerlo quando vuoi.</span></span></label>
     <label class="check"><input type="checkbox" id="s-map" ${settings.detailedMap ? 'checked' : ''}/> <span>Mappa di base dettagliata (OpenFreeMap)<br><span class="small muted">Scarica le tessere della mappa da un server esterno, che vede quale zona stai guardando. Senza, la mappa usa solo dati già nell'app.</span></span></label>
     <p class="small muted">Posizione: chiesta solo quando avvii la navigazione, elaborata sul telefono, mai inviata. Nessun account, nessuna pubblicità, nessun tracciamento.</p>
     <button class="btn danger" id="s-del" style="width:100%">Cancella tutti i miei dati</button>
     <h3>Guida</h3>
     <label class="check"><input type="checkbox" id="s-voice" ${settings.voice ? 'checked' : ''}/> <span>Indicazioni vocali</span></label>
     <h3>Fonti e copertura</h3>
-    <p class="small">Copertura: <b>solo Milano centro</b> (circa ${esc(data.meta.bbox.join(', '))}). Dati stradali OSM del ${esc(String(data.meta.extractedAt).slice(0, 10))}.</p>
+    <p class="small">Copertura: <b>Comune di Milano</b> (circa ${esc(data.meta.bbox.join(', '))}). Dati stradali OSM del ${esc(String(data.meta.extractedAt).slice(0, 10))}.</p>
     <ul class="small">${sourceLinks(data.sources.map(s => s.id))}</ul>
     <p class="small muted">Livelli: <span class="badge b-verified">Verificato</span> letto in un atto del Comune · <span class="badge b-official-dataset">Dato ufficiale</span> open data del Comune, con la sua data · <span class="badge b-secondary">Fonte secondaria</span> stampa o OpenStreetMap · <span class="badge b-uncertain">Incerto</span> fonti in disaccordo o dato mancante.</p>
     <p class="small muted">Non coperti: cantieri e chiusure temporanee, traffico in tempo reale, ZTL non presenti nel dataset del Comune (es. ZTL Isola), deroghe MoVe-In.</p>
     <button class="btn primary" id="s-close">Fatto</button>`;
   const card = $('modal-card');
-  $('s-profile').onclick = () => openProfile();
+  $('s-profile').onclick = () => openGarage();
+  card.querySelectorAll<HTMLElement>('[data-rdel]').forEach(b => b.onclick = () => { store.deleteRoute(b.dataset.rdel!); openSettings(); });
   ($('s-hist') as HTMLInputElement).onchange = e => { settings.historyEnabled = (e.target as HTMLInputElement).checked; store.saveSettings(settings); };
   ($('s-voice') as HTMLInputElement).onchange = e => { settings.voice = (e.target as HTMLInputElement).checked; store.saveSettings(settings); };
   ($('s-map') as HTMLInputElement).onchange = e => { settings.detailedMap = (e.target as HTMLInputElement).checked; store.saveSettings(settings); location.reload(); };
@@ -508,7 +607,10 @@ function showZone(id: string) {
   });
 }
 
-function renderChip() { $('vehicle-chip').textContent = profile ? describeVehicle(profile) : 'Configura il veicolo'; }
+function renderChip() {
+  const chip = $('vehicle-chip');
+  chip.innerHTML = profile ? `${profile.model ? thumbHtml(base(), profile.model.img, 'mini') : ''}<span>${esc(profile.nickname || profile.model?.name || describeVehicle(profile))}</span>` : 'Configura il veicolo';
+}
 
 /* ---------------- Avvio ---------------- */
 async function main() {
@@ -524,16 +626,16 @@ async function main() {
   if (!profile || !settings.disclaimerAccepted) openProfile(true);
   const q = $('q') as HTMLInputElement;
   q.oninput = () => search(q.value);
-  q.onfocus = () => { if (!q.value) { const h = store.history(); const f = store.favorites(); if (h.length || f.length) { $('results').innerHTML = [...f.map(x => ({ ...x, k: '★ Preferito' })), ...h.map(x => ({ ...x, k: 'Recente' }))].map((x, i) => `<li data-j="${i}">${esc(x.name)}<small>${x.k}</small></li>`).join(''); $('results').hidden = false; $('results').querySelectorAll<HTMLElement>('li').forEach(li => li.onclick = () => { const x = [...f, ...h][Number(li.dataset.j)]; $('results').hidden = true; setDest(x.c, x.name); }); } } };
+  q.onfocus = () => { if (!q.value) showSaved(); };
   $('btn-settings').onclick = openSettings;
-  $('vehicle-chip').onclick = () => openProfile();
+  $('vehicle-chip').onclick = () => openGarage();
   $('btn-legend').onclick = () => { $('legend').hidden = !$('legend').hidden; };
   $('btn-locate').onclick = () => {
     if (!('geolocation' in navigator)) { toast('Posizione non disponibile.'); return; }
     navigator.geolocation.getCurrentPosition(p => {
       const c: LatLon = [p.coords.latitude, p.coords.longitude];
       const [a, b, cc, d] = data.meta.bbox;
-      if (c[0] < a || c[0] > cc || c[1] < b || c[1] > d) { toast('Sei fuori dall\'area coperta (Milano centro). Uso una partenza di prova.'); return; }
+      if (c[0] < a || c[0] > cc || c[1] < b || c[1] > d) { toast('Sei fuori dall\'area coperta (Comune di Milano). Uso una partenza di prova.'); return; }
       origin = { c, label: 'La tua posizione', gps: true }; setMarker('origin', c, 'marker-origin'); map.easeTo({ center: [c[1], c[0]], zoom: 15.5 });
       if (dest) computeRoutes();
     }, e => toast(`Posizione non disponibile: ${e.message}`), { enableHighAccuracy: true, timeout: 10000 });
