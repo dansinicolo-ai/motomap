@@ -43,9 +43,34 @@ export function pointToSegment(p: LatLon, a: LatLon, b: LatLon): { dist: number;
 export type Ring = [number, number][]; // [lon, lat] come in GeoJSON
 export type MultiPolygon = Ring[][];
 
-function inRing(lon: number, lat: number, ring: Ring): boolean {
-  let inside = false;
+/* Indice a fasce di latitudine per anello: con poligoni grandi (Area B ha migliaia di vertici)
+   il test punto-in-poligono guarda solo i lati della fascia del punto. Calcolato una volta per anello. */
+interface RingIndex { minLat: number; maxLat: number; n: number; step: number; bands: Int32Array[] }
+const RING_INDEX = new WeakMap<Ring, RingIndex>();
+function ringIndex(ring: Ring): RingIndex {
+  let idx = RING_INDEX.get(ring);
+  if (idx) return idx;
+  let minLat = Infinity, maxLat = -Infinity;
+  for (const [, y] of ring) { if (y < minLat) minLat = y; if (y > maxLat) maxLat = y; }
+  const n = Math.max(1, Math.min(512, Math.ceil(ring.length / 4)));
+  const step = (maxLat - minLat) / n || 1;
+  const tmp: number[][] = Array.from({ length: n }, () => []);
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const y1 = ring[j][1], y2 = ring[i][1];
+    const a = Math.max(0, Math.floor((Math.min(y1, y2) - minLat) / step)), b = Math.min(n - 1, Math.floor((Math.max(y1, y2) - minLat) / step));
+    for (let k = a; k <= b; k++) tmp[k].push(i);
+  }
+  idx = { minLat, maxLat, n, step, bands: tmp.map(t => Int32Array.from(t)) };
+  RING_INDEX.set(ring, idx);
+  return idx;
+}
+function inRing(lon: number, lat: number, ring: Ring): boolean {
+  const idx = ringIndex(ring);
+  if (lat < idx.minLat || lat > idx.maxLat) return false;
+  const band = idx.bands[Math.min(idx.n - 1, Math.floor((lat - idx.minLat) / idx.step))];
+  let inside = false;
+  for (let k = 0; k < band.length; k++) {
+    const i = band[k], j = i === 0 ? ring.length - 1 : i - 1;
     const [xi, yi] = ring[i], [xj, yj] = ring[j];
     if (yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
   }
@@ -64,13 +89,21 @@ export function inMultiPolygon(p: LatLon, mp: MultiPolygon): boolean {
 
 /** Distanza (m) dal punto al bordo del multipoligono. */
 export function distanceToBoundary(p: LatLon, mp: MultiPolygon, maxM = Infinity): number {
-  // Con maxM finito, scarta in fretta i lati lontani (serve solo sapere se siamo entro maxM dal bordo).
+  // Con maxM finito guarda solo i lati delle fasce vicine (serve solo sapere se siamo entro maxM dal bordo).
   const dLat = maxM / 111000, dLon = maxM / 78000;
   let best = Infinity;
-  for (const poly of mp) for (const ring of poly) for (let i = 1; i < ring.length; i++) {
-    const [x1, y1] = ring[i - 1], [x2, y2] = ring[i];
-    if (Math.min(y1, y2) - dLat > p[0] || Math.max(y1, y2) + dLat < p[0] || Math.min(x1, x2) - dLon > p[1] || Math.max(x1, x2) + dLon < p[1]) continue;
-    best = Math.min(best, pointToSegment(p, [y1, x1], [y2, x2]).dist);
+  for (const poly of mp) for (const ring of poly) {
+    const seg = (i: number) => {
+      if (i === 0) return;
+      const [x1, y1] = ring[i - 1], [x2, y2] = ring[i];
+      if (Math.min(y1, y2) - dLat > p[0] || Math.max(y1, y2) + dLat < p[0] || Math.min(x1, x2) - dLon > p[1] || Math.max(x1, x2) + dLon < p[1]) return;
+      best = Math.min(best, pointToSegment(p, [y1, x1], [y2, x2]).dist);
+    };
+    if (!Number.isFinite(maxM)) { for (let i = 1; i < ring.length; i++) seg(i); continue; }
+    const idx = ringIndex(ring);
+    if (p[0] + dLat < idx.minLat || p[0] - dLat > idx.maxLat) continue;
+    const a = Math.max(0, Math.floor((p[0] - dLat - idx.minLat) / idx.step)), b = Math.min(idx.n - 1, Math.floor((p[0] + dLat - idx.minLat) / idx.step));
+    for (let k = a; k <= b; k++) for (const i of idx.bands[k]) seg(i);
   }
   return best;
 }

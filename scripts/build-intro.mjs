@@ -33,6 +33,7 @@ for (const w of osm.ways) {
     const a = osm.nodes[w.nodes[i - 1]], b = osm.nodes[w.nodes[i]];
     if (!a || !b) continue;
     const [x1, y1] = P(...a), [x2, y2] = P(...b);
+    if (Math.hypot((x1 + x2) / 2 - D[0], (y1 + y2) / 2 - D[1]) > 3800) continue; // solo il centro: l'apertura resta leggera
     segs.push(clamp16(x1), clamp16(y1), clamp16(x2), clamp16(y2)); cls.push(c);
   }
 }

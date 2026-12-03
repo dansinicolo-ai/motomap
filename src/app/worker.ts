@@ -56,10 +56,17 @@ async function init(base: string) {
   // Strade per la mappa (GeoJSON) e indice dei nomi per la ricerca locale
   const roads: GeoJSON.Feature[] = [];
   const names = new Map<string, [number, number]>();
+  // una linea per via (segmenti consecutivi della stessa via uniti): molti meno oggetti per la mappa
+  let cur: number[][] | null = null, curWay = -1, curEnd = -1;
   for (let s = 0; s < g.segA.length; s++) {
-    const w = g.ways[g.segWay[s]];
+    const wi = g.segWay[s], w = g.ways[wi];
     const a = g.coords[g.segA[s]], b = g.coords[g.segB[s]];
-    roads.push({ type: 'Feature', properties: { hw: w.tags.highway, name: w.name }, geometry: { type: 'LineString', coordinates: [[a[1], a[0]], [b[1], b[0]]] } });
+    if (cur && wi === curWay && g.segA[s] === curEnd) cur.push([b[1], b[0]]);
+    else {
+      cur = [[a[1], a[0]], [b[1], b[0]]]; curWay = wi;
+      roads.push({ type: 'Feature', properties: { hw: w.tags.highway, name: w.name }, geometry: { type: 'LineString', coordinates: cur } });
+    }
+    curEnd = g.segB[s];
     if (w.name && !names.has(w.name)) names.set(w.name, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
   }
   const zoneList = g.zones.map(z => ({

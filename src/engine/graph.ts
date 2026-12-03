@@ -71,12 +71,24 @@ export function buildGraph(x: OsmExtract, zones: Zone[]): Graph {
 
   // Zone per segmento, con indice a griglia
   const segZones: number[][] = Array.from({ length: S }, () => []);
+  // griglia dei punti medi (~550 m): ogni zona guarda solo i segmenti delle celle che tocca
+  const midLat = new Float64Array(S), midLon = new Float64Array(S);
+  const CELL = 0.005, grid = new Map<number, number[]>();
+  const cellKey = (la: number, lo: number) => Math.floor(la / CELL) * 100000 + Math.floor(lo / CELL);
+  for (let s = 0; s < S; s++) {
+    const a = coords[A[s]], b = coords[B[s]];
+    midLat[s] = (a[0] + b[0]) / 2; midLon[s] = (a[1] + b[1]) / 2;
+    const k = cellKey(midLat[s], midLon[s]);
+    let c = grid.get(k); if (!c) grid.set(k, (c = [])); c.push(s);
+  }
   zones.forEach((z, zi) => {
     const bb = z.bbox!;
     const big = z.type === 'AREA_B' || z.type === 'AREA_C';
-    for (let s = 0; s < S; s++) {
-      const a = coords[A[s]], b = coords[B[s]];
-      const mid: LatLon = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const cand: number[] = [];
+    for (let la = Math.floor(bb[0] / CELL); la <= Math.floor(bb[2] / CELL); la++)
+      for (let lo = Math.floor(bb[1] / CELL); lo <= Math.floor(bb[3] / CELL); lo++) { const c = grid.get(la * 100000 + lo); if (c) for (const s of c) cand.push(s); }
+    for (const s of cand) {
+      const mid: LatLon = [midLat[s], midLon[s]];
       if (!inBBox(mid, bb) || !inMultiPolygon(mid, z.geometry)) continue;
       if (big && distanceToBoundary(mid, z.geometry, PERIMETER_MARGIN_M) < PERIMETER_MARGIN_M) continue;
       segZones[s].push(zi);
