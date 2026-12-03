@@ -33,7 +33,8 @@ for (const q of ['area c', 'area b', 'ztl', 'zona traffico limitato', 'varchi', 
 await writeFile(`${OUT}/milano-ckan-catalog.json`, JSON.stringify(found, null, 2));
 
 // Scarica le risorse GeoJSON/JSON/ZIP dei dataset rilevanti
-const relevant = Object.values(found).filter(p => /area ?[bc]|ztl|traffico limitato|varchi/i.test(p.title));
+// Solo geometrie e regole: niente serie storiche degli ingressi (pesanti e non utili al routing)
+const relevant = Object.values(found).filter(p => /aree pedonali|ztl|varchi/i.test(p.title) && !/accessi|ingressi/i.test(p.title));
 await mkdir(`${OUT}/milano`, { recursive: true });
 for (const p of relevant) {
   for (const r of p.resources) {
@@ -52,6 +53,7 @@ const bbox = '45.4440,9.1580,45.4860,9.2230';
 const overpass = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const queries = {
   'osm-milano-centro-roads.json': `[out:json][timeout:180];(way["highway"](${bbox}););out body;>;out skel qt;`,
+  'osm-milano-centro-turn-restrictions.json': `[out:json][timeout:180];(relation["type"="restriction"](${bbox}););out body;`,
   'osm-milano-zones.json': `[out:json][timeout:180];area["name"="Milano"]["admin_level"="8"]->.m;(relation["boundary"~"low_emission_zone|limited_traffic_zone"](area.m);way["boundary"~"low_emission_zone|limited_traffic_zone"](area.m););out body;>;out skel qt;`,
 };
 for (const [file, q] of Object.entries(queries)) {
