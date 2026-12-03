@@ -1,0 +1,24 @@
+name: fetch-raw-data
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'ci/fetch-data' ]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/discover-sources.mjs
+      - name: Commit snapshot to data-snapshots branch
+        run: |
+          git config user.name "motomap-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan data-snapshots
+          git rm -rf --cached . > /dev/null
+          git add -f data/raw
+          git commit -m "Snapshot dati grezzi $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f origin data-snapshots

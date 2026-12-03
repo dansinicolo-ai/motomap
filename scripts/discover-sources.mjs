@@ -1,0 +1,68 @@
+// Scarica i dati grezzi necessari all'MVP da fonti pubbliche.
+// Gira in CI (GitHub Actions) perché l'ambiente di sviluppo non raggiunge questi host.
+// Output: data/raw/*  (OSM: © OpenStreetMap contributors, ODbL)
+import { writeFile, mkdir } from 'node:fs/promises';
+
+const OUT = 'data/raw';
+await mkdir(OUT, { recursive: true });
+const log = [];
+const ua = { 'User-Agent': 'motomap-mvp-data-pipeline/0.1 (github.com/dansinicolo-ai/motomap)' };
+
+async function get(url, opts = {}) {
+  const r = await fetch(url, { ...opts, headers: { ...ua, ...(opts.headers || {}) } });
+  log.push(`${new Date().toISOString()} ${r.status} ${url}`);
+  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  return r;
+}
+
+// 1) Catalogo open data del Comune di Milano (CKAN)
+const ckan = 'https://dati.comune.milano.it/api/3/action/package_search';
+const found = {};
+for (const q of ['area c', 'area b', 'ztl', 'zona traffico limitato', 'varchi', 'corsie preferenziali', 'sensi unici']) {
+  try {
+    const j = await (await get(`${ckan}?rows=50&q=${encodeURIComponent(q)}`)).json();
+    for (const p of j.result.results) {
+      found[p.name] = {
+        title: p.title, name: p.name, license: p.license_title, modified: p.metadata_modified,
+        url: `https://dati.comune.milano.it/dataset/${p.name}`,
+        resources: p.resources.map(r => ({ name: r.name, format: r.format, url: r.url, modified: r.last_modified || r.created })),
+      };
+    }
+  } catch (e) { log.push(`ERR ckan ${q}: ${e.message}`); }
+}
+await writeFile(`${OUT}/milano-ckan-catalog.json`, JSON.stringify(found, null, 2));
+
+// Scarica le risorse GeoJSON/JSON/ZIP dei dataset rilevanti
+const relevant = Object.values(found).filter(p => /area ?[bc]|ztl|traffico limitato|varchi/i.test(p.title));
+await mkdir(`${OUT}/milano`, { recursive: true });
+for (const p of relevant) {
+  for (const r of p.resources) {
+    if (!/geojson|json|zip|shp|kml|csv/i.test(r.format || r.url)) continue;
+    try {
+      const buf = Buffer.from(await (await get(r.url)).arrayBuffer());
+      if (buf.length > 30e6) { log.push(`SKIP too big ${r.url}`); continue; }
+      const ext = (r.url.split('?')[0].split('.').pop() || 'bin').slice(0, 8);
+      await writeFile(`${OUT}/milano/${p.name}__${(r.name || 'res').replace(/[^\w.-]+/g, '_').slice(0, 60)}.${ext}`, buf);
+    } catch (e) { log.push(`ERR res ${r.url}: ${e.message}`); }
+  }
+}
+
+// 2) OpenStreetMap via Overpass: rete stradale Milano centro (Area C + margine)
+const bbox = '45.4440,9.1580,45.4860,9.2230';
+const overpass = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const queries = {
+  'osm-milano-centro-roads.json': `[out:json][timeout:180];(way["highway"](${bbox}););out body;>;out skel qt;`,
+  'osm-milano-zones.json': `[out:json][timeout:180];area["name"="Milano"]["admin_level"="8"]->.m;(relation["boundary"~"low_emission_zone|limited_traffic_zone"](area.m);way["boundary"~"low_emission_zone|limited_traffic_zone"](area.m););out body;>;out skel qt;`,
+};
+for (const [file, q] of Object.entries(queries)) {
+  let ok = false;
+  for (const ep of overpass) {
+    try {
+      const t = await (await get(ep, { method: 'POST', body: new URLSearchParams({ data: q }) })).text();
+      await writeFile(`${OUT}/${file}`, t); ok = true; break;
+    } catch (e) { log.push(`ERR overpass ${file} @ ${ep}: ${e.message}`); }
+  }
+  if (!ok) log.push(`FAILED ${file}`);
+}
+await writeFile(`${OUT}/FETCH_LOG.txt`, log.join('\n') + '\n');
+console.log(log.join('\n'));
