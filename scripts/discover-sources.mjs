@@ -48,11 +48,11 @@ for (const p of relevant) {
   }
 }
 
-// 2) OpenStreetMap via Overpass: rete stradale Milano centro (Area C + margine)
-const bbox = '45.4440,9.1580,45.4860,9.2230';
+// 2) OpenStreetMap via Overpass: rete stradale di tutto il Comune di Milano (riquadro con margine)
+const bbox = '45.3860,9.0400,45.5370,9.2790';
 const overpass = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const queries = {
-  'osm-milano-centro-roads.json': `[out:json][timeout:180];(way["highway"](${bbox}););out body;>;out skel qt;`,
+  'osm-milano-centro-roads.json': `[out:json][timeout:600][maxsize:1073741824];(way["highway"]["highway"!~"^(footway|cycleway|path|steps|corridor|bridleway|proposed|platform|elevator|via_ferrata)$"](${bbox}););out body;>;out skel qt;`,
   'osm-milano-centro-turn-restrictions.json': `[out:json][timeout:180];(relation["type"="restriction"](${bbox}););out body;`,
   // edifici del centro (solo per l'animazione 3D d'apertura: forma e altezza, nessun dato personale)
   'osm-milano-centro-buildings.json': `[out:json][timeout:240][maxsize:536870912];(way["building"](45.4520,9.1700,45.4780,9.2080););out tags geom qt;`,

@@ -17,7 +17,10 @@ jobs:
           git fetch origin data-snapshots --depth=1 || true
           git checkout FETCH_HEAD -- data/raw 2>/dev/null || true
           git reset -q
+      - run: npm ci --no-audit --no-fund
       - run: node scripts/discover-sources.mjs
+      - name: Catalogo veicoli (Wikidata + Commons)
+        run: node scripts/fetch-vehicles.mjs || echo 'catalogo veicoli non riuscito, vedi log'
       - name: Commit snapshot to data-snapshots branch
         run: |
           git config user.name "motomap-data-bot"
