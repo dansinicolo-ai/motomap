@@ -20,7 +20,9 @@
   },
   "homepage": "https://github.com/dansinicolo-ai/motomap#readme",
   "devDependencies": {
+    "@types/geojson": "^7946.0.16",
     "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
     "vitest": "^3.2.7"

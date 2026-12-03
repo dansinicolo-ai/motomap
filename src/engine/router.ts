@@ -45,6 +45,8 @@ export interface Route {
   zoneCrossings: ZoneCrossing[];
   snap: { originMeters: number; destinationMeters: number };
   edges: number[];
+  /** stato di ogni arco del percorso (per colorare i tratti incerti) */
+  edgeStatus: Status[];
 }
 
 export interface NoRoute {
@@ -250,6 +252,7 @@ function buildRoute(g: Graph, ev: EdgeEvaluator, req: RouteRequest, res: SearchR
   const crossings: ZoneCrossing[] = [];
   let dist = 0, t = 0, uncertainMeters = 0;
   let prevZones = new Set<number>();
+  const edgeStatus: Status[] = [];
   const firstName = g.ways[g.segWay[res.edges[0] >> 1]].name;
   maneuvers.push({ type: 'depart', street: firstName, at: 0, location: coords[0] });
   const t0 = req.departAt.getTime();
@@ -258,6 +261,7 @@ function buildRoute(g: Graph, ev: EdgeEvaluator, req: RouteRequest, res: SearchR
     const way = g.ways[g.segWay[s]];
     const at = new Date(t0 + t * 1000);
     const d = ev.decide(e, at);
+    edgeStatus.push(d.status);
     if (d.status === 'uncertain') uncertainMeters += g.segLen[s];
     for (const r of d.reasons) if (r.status !== 'deny') notices.set(`${r.ruleId}|${r.text}`, r);
     const zs = new Set(g.segZones[s]);
@@ -286,7 +290,7 @@ function buildRoute(g: Graph, ev: EdgeEvaluator, req: RouteRequest, res: SearchR
   return {
     ok: true, mode: req.mode, coords, cum, distance: dist, duration: res.duration,
     departAt: req.departAt.toISOString(), arriveAt: new Date(t0 + res.duration * 1000).toISOString(),
-    maneuvers: merged, notices: [...notices.values()], uncertainMeters, zoneCrossings: crossings, snap, edges: res.edges,
+    maneuvers: merged, notices: [...notices.values()], uncertainMeters, zoneCrossings: crossings, snap, edges: res.edges, edgeStatus,
   };
 }
 
@@ -322,8 +326,9 @@ export function route(g: Graph, req: RouteRequest, opts: RouterOptions): Route |
   if (blocking.size && r2) {
     // Primo istante (passi di 15 minuti, max 7 giorni) in cui nessuna zona sul percorso "rilassato" vieta più.
     const zonesOnPath = [...new Set(r2.edges.flatMap(e => g.segZones[e >> 1]))].filter(timed);
+    const q0 = Math.floor(d0.getTime() / 900e3) * 900e3; // allineato ai quarti d'ora
     for (let k = 1; k <= 7 * 96; k++) {
-      const d = new Date(d0.getTime() + k * 15 * 60e3);
+      const d = new Date(q0 + k * 15 * 60e3);
       const evk = new EdgeEvaluator(g, req.vehicle, opts.curated);
       if (zonesOnPath.every(zi => evk.zone(zi, d).status !== 'deny' && !evk.zone(zi, d).reasons.some(r => r.status === 'uncertain' && r.assumptions?.some(a => a.includes('minuti'))))) { allowedFrom = d.toISOString(); break; }
     }
