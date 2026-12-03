@@ -54,6 +54,8 @@ const overpass = ['https://overpass-api.de/api/interpreter', 'https://overpass.p
 const queries = {
   'osm-milano-centro-roads.json': `[out:json][timeout:180];(way["highway"](${bbox}););out body;>;out skel qt;`,
   'osm-milano-centro-turn-restrictions.json': `[out:json][timeout:180];(relation["type"="restriction"](${bbox}););out body;`,
+  // edifici del centro (solo per l'animazione 3D d'apertura: forma e altezza, nessun dato personale)
+  'osm-milano-centro-buildings.json': `[out:json][timeout:240][maxsize:536870912];(way["building"](45.4520,9.1700,45.4780,9.2080););out tags geom qt;`,
   'osm-milano-zones.json': `[out:json][timeout:180];area["name"="Milano"]["admin_level"="8"]->.m;(relation["boundary"~"low_emission_zone|limited_traffic_zone"](area.m);way["boundary"~"low_emission_zone|limited_traffic_zone"](area.m););out body;>;out skel qt;`,
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
