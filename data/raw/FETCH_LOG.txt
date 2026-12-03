@@ -1,0 +1,52 @@
+2026-12-03T11:36:14.143Z 200 https://dati.comune.milano.it/api/3/action/package_search?rows=50&q=area%20c
+2026-12-03T11:36:16.021Z 200 https://dati.comune.milano.it/api/3/action/package_search?rows=50&q=area%20b
+2026-12-03T11:36:16.517Z 200 https://dati.comune.milano.it/api/3/action/package_search?rows=50&q=ztl
+2026-12-03T11:36:16.895Z 200 https://dati.comune.milano.it/api/3/action/package_search?rows=50&q=zona%20traffico%20limitato
+2026-12-03T11:36:18.201Z 200 https://dati.comune.milano.it/api/3/action/package_search?rows=50&q=varchi
+2026-12-03T11:36:18.581Z 200 https://dati.comune.milano.it/api/3/action/package_search?rows=50&q=corsie%20preferenziali
+2026-12-03T11:36:18.724Z 200 https://dati.comune.milano.it/api/3/action/package_search?rows=50&q=sensi%20unici
+2026-12-03T11:36:18.966Z 200 https://dati.comune.milano.it/dataset/4cad1605-8225-4ecd-9b82-868b3af453e5/resource/fa8fcc31-1722-4a50-a0ae-ce7b9c0d0361/download/ingressi_areac_varchi.geojson
+2026-12-03T11:36:19.241Z 200 https://dati.comune.milano.it/dataset/4cad1605-8225-4ecd-9b82-868b3af453e5/resource/87908ed9-9640-43c3-9678-cecf6cf1773f/download/ingressi_areac_varchi_shp.zip
+2026-12-03T11:36:19.493Z 200 https://dati.comune.milano.it/dataset/4cad1605-8225-4ecd-9b82-868b3af453e5/resource/d0283c73-135a-4077-b66b-1e2d5479aecd/download/ingressi_areac_varchi.csv
+2026-12-03T11:36:19.753Z 200 https://dati.comune.milano.it/dataset/d7d9179a-8228-427f-9c86-1e30154be4fe/resource/d788b26b-31b4-4e57-992d-276a1280c8c2/download/disciplina_aree.geojson
+2026-12-03T11:36:20.186Z 200 https://dati.comune.milano.it/dataset/d7d9179a-8228-427f-9c86-1e30154be4fe/resource/f78eeb29-231f-4c14-9fab-6eacc742db9a/download/disciplina_aree_shp.zip
+2026-12-03T11:36:20.437Z 200 https://dati.comune.milano.it/dataset/d7d9179a-8228-427f-9c86-1e30154be4fe/resource/3a9418ff-ceb1-436a-aa05-acb5f05166e2/download/disciplina_aree.csv
+2026-12-03T11:36:20.676Z 200 https://dati.comune.milano.it/dataset/cebfe28e-a50e-4b81-9d14-7b0d37170f0d/resource/c3439df3-673d-45e7-b151-c6d8d70ba0e4/download/areab_varchi.geojson
+2026-12-03T11:36:20.912Z 200 https://dati.comune.milano.it/dataset/cebfe28e-a50e-4b81-9d14-7b0d37170f0d/resource/14a33ee9-ac82-456e-9019-ffa582d05ff4/download/areab_varchi_shp.zip
+2026-12-03T11:36:21.143Z 200 https://dati.comune.milano.it/dataset/cebfe28e-a50e-4b81-9d14-7b0d37170f0d/resource/377b3a32-562b-4d66-9c51-4f1c3e6d87b6/download/areab_varchi.csv
+2026-12-03T11:37:08.072Z 504 https://overpass-api.de/api/interpreter
+ERR overpass osm-milano-centro-roads.json @ https://overpass-api.de/api/interpreter: 504 https://overpass-api.de/api/interpreter
+2026-12-03T11:37:09.047Z 200 https://overpass.private.coffee/api/interpreter
+ERR overpass osm-milano-centro-roads.json @ https://overpass.private.coffee/api/interpreter: Unexpected token '<', "<?xml vers"... is not valid JSON
+2026-12-03T11:37:10.156Z 200 https://overpass.kumi.systems/api/interpreter
+ERR overpass osm-milano-centro-roads.json @ https://overpass.kumi.systems/api/interpreter: Unexpected token '<', "<?xml vers"... is not valid JSON
+2026-12-03T11:38:23.660Z 200 https://overpass-api.de/api/interpreter
+2026-12-03T11:38:58.543Z 200 https://overpass-api.de/api/interpreter
+2026-12-03T11:38:58.794Z 502 https://overpass-api.de/api/interpreter
+ERR overpass osm-milano-centro-buildings.json @ https://overpass-api.de/api/interpreter: 502 https://overpass-api.de/api/interpreter
+2026-12-03T11:38:59.124Z 200 https://overpass.private.coffee/api/interpreter
+ERR overpass osm-milano-centro-buildings.json @ https://overpass.private.coffee/api/interpreter: Unexpected token '<', "<?xml vers"... is not valid JSON
+2026-12-03T11:38:59.459Z 200 https://overpass.kumi.systems/api/interpreter
+ERR overpass osm-milano-centro-buildings.json @ https://overpass.kumi.systems/api/interpreter: Unexpected token '<', "<?xml vers"... is not valid JSON
+2026-12-03T11:39:19.840Z 502 https://overpass-api.de/api/interpreter
+ERR overpass osm-milano-centro-buildings.json @ https://overpass-api.de/api/interpreter: 502 https://overpass-api.de/api/interpreter
+2026-12-03T11:39:21.698Z 200 https://overpass.private.coffee/api/interpreter
+2026-12-03T11:39:22.737Z 502 https://overpass-api.de/api/interpreter
+ERR overpass osm-milano-zones.json @ https://overpass-api.de/api/interpreter: 502 https://overpass-api.de/api/interpreter
+2026-12-03T11:39:22.855Z 200 https://overpass.private.coffee/api/interpreter
+ERR overpass osm-milano-zones.json @ https://overpass.private.coffee/api/interpreter: Unexpected token '<', "<?xml vers"... is not valid JSON
+2026-12-03T11:39:23.186Z 200 https://overpass.kumi.systems/api/interpreter
+ERR overpass osm-milano-zones.json @ https://overpass.kumi.systems/api/interpreter: Unexpected token '<', "<?xml vers"... is not valid JSON
+2026-12-03T11:39:43.501Z 502 https://overpass-api.de/api/interpreter
+ERR overpass osm-milano-zones.json @ https://overpass-api.de/api/interpreter: 502 https://overpass-api.de/api/interpreter
+2026-12-03T11:39:43.837Z 200 https://overpass.private.coffee/api/interpreter
+ERR overpass osm-milano-zones.json @ https://overpass.private.coffee/api/interpreter: Unexpected token '<', "<?xml vers"... is not valid JSON
+2026-12-03T11:39:44.176Z 200 https://overpass.kumi.systems/api/interpreter
+ERR overpass osm-milano-zones.json @ https://overpass.kumi.systems/api/interpreter: Unexpected token '<', "<?xml vers"... is not valid JSON
+2026-12-03T11:40:24.506Z 502 https://overpass-api.de/api/interpreter
+ERR overpass osm-milano-zones.json @ https://overpass-api.de/api/interpreter: 502 https://overpass-api.de/api/interpreter
+2026-12-03T11:40:24.833Z 200 https://overpass.private.coffee/api/interpreter
+ERR overpass osm-milano-zones.json @ https://overpass.private.coffee/api/interpreter: Unexpected token '<', "<?xml vers"... is not valid JSON
+2026-12-03T11:40:25.162Z 200 https://overpass.kumi.systems/api/interpreter
+ERR overpass osm-milano-zones.json @ https://overpass.kumi.systems/api/interpreter: Unexpected token '<', "<?xml vers"... is not valid JSON
+FAILED osm-milano-zones.json (mantenuta la versione precedente se presente)

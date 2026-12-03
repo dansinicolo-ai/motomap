@@ -1,0 +1,1325 @@
+{
+  "ds82_infogeo_varchi_elettronici_localizzazione_": {
+    "title": "Varchi Area C",
+    "name": "ds82_infogeo_varchi_elettronici_localizzazione_",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-12-02T06:35:37.337515",
+    "url": "https://dati.comune.milano.it/dataset/ds82_infogeo_varchi_elettronici_localizzazione_",
+    "resources": [
+      {
+        "name": "ds82_ingressi_areac_varchi.geojson",
+        "format": "GeoJSON",
+        "url": "https://dati.comune.milano.it/dataset/4cad1605-8225-4ecd-9b82-868b3af453e5/resource/fa8fcc31-1722-4a50-a0ae-ce7b9c0d0361/download/ingressi_areac_varchi.geojson",
+        "modified": "2026-12-02T06:35:22.391500"
+      },
+      {
+        "name": "ds82_ingressi_areac_varchi.zip",
+        "format": "SHP",
+        "url": "https://dati.comune.milano.it/dataset/4cad1605-8225-4ecd-9b82-868b3af453e5/resource/87908ed9-9640-43c3-9678-cecf6cf1773f/download/ingressi_areac_varchi_shp.zip",
+        "modified": "2026-12-02T06:35:26.691148"
+      },
+      {
+        "name": "ds82_ingressi_areac_varchi.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/4cad1605-8225-4ecd-9b82-868b3af453e5/resource/d0283c73-135a-4077-b66b-1e2d5479aecd/download/ingressi_areac_varchi.csv",
+        "modified": "2026-12-02T06:35:30.829899"
+      }
+    ]
+  },
+  "ds779_area_c_accessi_giornalieri_2012": {
+    "title": "AREA C: accessi giornalieri 2012",
+    "name": "ds779_area_c_accessi_giornalieri_2012",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:25:51.070736",
+    "url": "https://dati.comune.milano.it/dataset/ds779_area_c_accessi_giornalieri_2012",
+    "resources": [
+      {
+        "name": "ds779_accessiGiornalieri_areac=undefined_2012.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/55a1dbf1-0442-48df-bffe-4f2615b1c473/resource/497a8344-12db-4c1a-a0a9-fbdb2ee47370/download/v2_accessigiornalieri_areacundefined_2012.csv",
+        "modified": "2019-09-09T09:19:42.417172"
+      },
+      {
+        "name": "ds779_accessiGiornalieri_areac=undefined_2012.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/55a1dbf1-0442-48df-bffe-4f2615b1c473/resource/0ca542c9-0d83-44b0-948f-8fd877443078/download/v2_accessigiornalieri_areacundefined_2012.json",
+        "modified": "2019-09-09T09:23:22.756795"
+      }
+    ]
+  },
+  "ds780_area_c_accessi_giornalieri_2013": {
+    "title": "AREA C: accessi giornalieri 2013",
+    "name": "ds780_area_c_accessi_giornalieri_2013",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:25:50.255473",
+    "url": "https://dati.comune.milano.it/dataset/ds780_area_c_accessi_giornalieri_2013",
+    "resources": [
+      {
+        "name": "ds780_accessiGiornalieri_areac=undefined_2013.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/b597f3b0-1616-4117-97c4-64e1d619edac/resource/62d55f92-afe9-432b-8fb6-178247cf66ff/download/v2_accessigiornalieri_areacundefined_2013.csv",
+        "modified": "2019-09-09T09:20:07.833564"
+      },
+      {
+        "name": "ds780_accessiGiornalieri_areac=undefined_2013.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/b597f3b0-1616-4117-97c4-64e1d619edac/resource/b906728b-ecab-4ff9-b30b-968a3e3a3aa0/download/v2_accessigiornalieri_areacundefined_2013.json",
+        "modified": "2019-09-09T09:23:24.567641"
+      }
+    ]
+  },
+  "ds781_area_c_accessi_giornalieri_2014": {
+    "title": "AREA C: accessi giornalieri 2014",
+    "name": "ds781_area_c_accessi_giornalieri_2014",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:25:49.408068",
+    "url": "https://dati.comune.milano.it/dataset/ds781_area_c_accessi_giornalieri_2014",
+    "resources": [
+      {
+        "name": "ds781_accessiGiornalieri_areac=undefined_2014.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/0083deed-5af1-46d1-a603-0d10f1500fc6/resource/f3bca815-cb88-4807-9bad-5c851ba3145a/download/v2_accessigiornalieri_areacundefined_2014.csv",
+        "modified": "2019-09-09T09:20:08.884280"
+      },
+      {
+        "name": "ds781_accessiGiornalieri_areac=undefined_2014.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/0083deed-5af1-46d1-a603-0d10f1500fc6/resource/2af44a47-d12e-42c7-aca5-b0a08431ba00/download/v2_accessigiornalieri_areacundefined_2014.json",
+        "modified": "2019-09-09T09:23:26.974422"
+      }
+    ]
+  },
+  "ds782_area_c_accessi_giornalieri_2015": {
+    "title": "AREA C: accessi giornalieri 2015",
+    "name": "ds782_area_c_accessi_giornalieri_2015",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:25:48.572074",
+    "url": "https://dati.comune.milano.it/dataset/ds782_area_c_accessi_giornalieri_2015",
+    "resources": [
+      {
+        "name": "ds782_accessiGiornalieri_areac=undefined_2015.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/134141e6-5e39-4900-ad3f-4d7c5bf411e3/resource/3526a5ba-d1c5-4f32-949a-f0404dde9a91/download/v2_accessigiornalieri_areacundefined_2015.csv",
+        "modified": "2019-09-09T09:20:10.542944"
+      },
+      {
+        "name": "ds782_accessiGiornalieri_areac=undefined_2015.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/134141e6-5e39-4900-ad3f-4d7c5bf411e3/resource/74cd4c73-6748-46cb-8972-0476ffaa550b/download/v2_accessigiornalieri_areacundefined_2015.json",
+        "modified": "2019-09-09T09:23:28.946753"
+      }
+    ]
+  },
+  "ds783_area_c_accessi_giornalieri_2016": {
+    "title": "AREA C: accessi giornalieri 2016",
+    "name": "ds783_area_c_accessi_giornalieri_2016",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:25:47.709610",
+    "url": "https://dati.comune.milano.it/dataset/ds783_area_c_accessi_giornalieri_2016",
+    "resources": [
+      {
+        "name": "ds783_accessiGiornalieri_areac=undefined_2016.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/8e52436a-410a-4d0b-9c0d-a74dbe0d8dd6/resource/eaf59664-895f-4cf4-86bc-5c9c88a47989/download/v2_accessigiornalieri_areacundefined_2016.csv",
+        "modified": "2019-09-09T09:20:13.610721"
+      },
+      {
+        "name": "ds783_accessiGiornalieri_areac=undefined_2016.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/8e52436a-410a-4d0b-9c0d-a74dbe0d8dd6/resource/2a5d43a2-b474-4c23-bfa6-cb4d3d233b14/download/v2_accessigiornalieri_areacundefined_2016.json",
+        "modified": "2019-09-09T09:23:31.066382"
+      }
+    ]
+  },
+  "ds814_area_c_accessi_orari_2012": {
+    "title": "AREA C: accessi orari 2012",
+    "name": "ds814_area_c_accessi_orari_2012",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:25:18.908355",
+    "url": "https://dati.comune.milano.it/dataset/ds814_area_c_accessi_orari_2012",
+    "resources": [
+      {
+        "name": "ds814_accessiOrari_areac=undefined_2012.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/68823170-84d1-47f9-9efe-d62db16fedae/resource/ecc1f353-b61a-4f95-a486-f8b4ca26bc84/download/v2_accessiorari_areacundefined_2012_fix.csv",
+        "modified": "2019-09-09T12:57:09.281810"
+      },
+      {
+        "name": "ds814_accessiOrari_areac=undefined_2012.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/68823170-84d1-47f9-9efe-d62db16fedae/resource/d26a2367-f8e1-4a08-a216-f705584cd33e/download/v2_accessiorari_areacundefined_2012_fix.json",
+        "modified": "2023-05-24T16:50:14.470748"
+      }
+    ]
+  },
+  "ds815_area_c_accessi_orari_2013": {
+    "title": "AREA C: accessi orari 2013",
+    "name": "ds815_area_c_accessi_orari_2013",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:25:17.800876",
+    "url": "https://dati.comune.milano.it/dataset/ds815_area_c_accessi_orari_2013",
+    "resources": [
+      {
+        "name": "ds815_accessiOrari_areac=undefined_2013.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/2965ba43-600b-4730-85a8-d3d8959341df/resource/bc7d3770-ec18-41e9-83cb-20d37a3d0357/download/v2_accessiorari_areacundefined_2013.csv",
+        "modified": "2019-09-09T12:57:53.416976"
+      },
+      {
+        "name": "ds815_accessiOrari_areac=undefined_2013.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/2965ba43-600b-4730-85a8-d3d8959341df/resource/7ff38ccd-9b09-4493-8f25-d51878d0008c/download/v2_accessiorari_areacundefined_2013.json",
+        "modified": "2019-09-09T13:16:10.050446"
+      }
+    ]
+  },
+  "ds816_area_c_accessi_orari_2014": {
+    "title": "AREA C: accessi orari 2014",
+    "name": "ds816_area_c_accessi_orari_2014",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:25:16.872910",
+    "url": "https://dati.comune.milano.it/dataset/ds816_area_c_accessi_orari_2014",
+    "resources": [
+      {
+        "name": "ds816_accessiOrari_areac=undefined_2014.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/8fbc3f1b-e656-4969-88c2-37368bd3a34f/resource/601a7f1c-2f75-45f5-851e-24981182e4ce/download/v2_accessiorari_areacundefined_2014_fix.csv",
+        "modified": "2019-09-09T12:57:55.026204"
+      },
+      {
+        "name": "ds816_accessiOrari_areac=undefined_2014.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/8fbc3f1b-e656-4969-88c2-37368bd3a34f/resource/b00cb893-fb6d-43fe-a91f-540013a8ba7e/download/v2_accessiorari_areacundefined_2014_fix.json",
+        "modified": "2023-05-24T16:50:07.452913"
+      }
+    ]
+  },
+  "ds817_area_c_accessi_orari_2015": {
+    "title": "AREA C: accessi orari 2015",
+    "name": "ds817_area_c_accessi_orari_2015",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:25:16.014578",
+    "url": "https://dati.comune.milano.it/dataset/ds817_area_c_accessi_orari_2015",
+    "resources": [
+      {
+        "name": "ds817_accessiOrari_areac=undefined_2015.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/e2e49c27-f558-44d3-a0b6-bc48b00a95a9/resource/72cd53c2-5c37-479e-9422-c86d791d57ff/download/v2_accessiorari_areacundefined_2015_fix.csv",
+        "modified": "2019-09-09T12:57:56.496745"
+      },
+      {
+        "name": "ds817_accessiOrari_areac=undefined_2015.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/e2e49c27-f558-44d3-a0b6-bc48b00a95a9/resource/551775c9-bc7c-41c1-ba2a-8b9f4bfa5cdf/download/v2_accessiorari_areacundefined_2015_fix.json",
+        "modified": "2023-05-24T16:50:00.602960"
+      }
+    ]
+  },
+  "ds818_area_c_accessi_orari_2016": {
+    "title": "AREA C: accessi orari 2016",
+    "name": "ds818_area_c_accessi_orari_2016",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:25:15.133065",
+    "url": "https://dati.comune.milano.it/dataset/ds818_area_c_accessi_orari_2016",
+    "resources": [
+      {
+        "name": "ds818_accessiOrari_areac=undefined_2016.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/a46a847d-42a0-46f9-ab11-be9c0d4bb3c1/resource/41b1dde7-a1e5-4c70-871d-5f0ecc3ec50f/download/v2_accessiorari_areacundefined_2016_fix.csv",
+        "modified": "2019-09-09T12:57:57.464531"
+      },
+      {
+        "name": "ds818_accessiOrari_areac=undefined_2016.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/a46a847d-42a0-46f9-ab11-be9c0d4bb3c1/resource/e851b989-f4dc-4427-9fe8-74d8831456fb/download/v2_accessiorari_areacundefined_2016_fix.json",
+        "modified": "2023-05-24T16:49:54.094797"
+      }
+    ]
+  },
+  "ds861_area_c_decodifica_dei_campi": {
+    "title": "Area C: decodifica dei campi",
+    "name": "ds861_area_c_decodifica_dei_campi",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-12-02T06:35:36.438942",
+    "url": "https://dati.comune.milano.it/dataset/ds861_area_c_decodifica_dei_campi",
+    "resources": [
+      {
+        "name": "ds861_ingressi_areac_decode.geojson",
+        "format": "GeoJSON",
+        "url": "https://dati.comune.milano.it/dataset/0b396fd4-bdad-4588-89f8-1468c5451c49/resource/4772e954-4ad8-49c3-acc7-e71000bb79ce/download/ingressi_areac_decode.geojson",
+        "modified": "2026-12-02T06:35:12.045417"
+      },
+      {
+        "name": "ds861_ingressi_areac_decode.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/0b396fd4-bdad-4588-89f8-1468c5451c49/resource/5eecef34-d073-423d-ae5f-f515fbb0ad47/download/ingressi_areac_decode.csv",
+        "modified": "2026-12-02T06:35:16.596455"
+      }
+    ]
+  },
+  "ds862_area_c_accessi_mensili_gennaio_2019": {
+    "title": "AREA C: accessi mensili gennaio 2019",
+    "name": "ds862_area_c_accessi_mensili_gennaio_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:34.661107",
+    "url": "https://dati.comune.milano.it/dataset/ds862_area_c_accessi_mensili_gennaio_2019",
+    "resources": [
+      {
+        "name": "ds862_ingressi_areac_2019_1.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/15d8488d-b58d-4870-8fb1-881e1ec67686/resource/77230ea2-af0d-4337-aa3e-93774e9a000b/download/ds862_ingressi_areac_2019_1.zip",
+        "modified": "2019-09-06T20:27:40.500172"
+      }
+    ]
+  },
+  "ds863_area_c_accessi_mensili_febbraio_2019": {
+    "title": "AREA C: accessi mensili febbraio 2019",
+    "name": "ds863_area_c_accessi_mensili_febbraio_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:33.795764",
+    "url": "https://dati.comune.milano.it/dataset/ds863_area_c_accessi_mensili_febbraio_2019",
+    "resources": [
+      {
+        "name": "ds863_ingressi_areac_2019_2.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/d7266f21-ed80-4b5b-a97a-9f5ad94d3eeb/resource/70de9687-9113-4801-a40f-8f3f87398568/download/ds863_ingressi_areac_2019_2.zip",
+        "modified": "2019-09-06T20:27:52.291701"
+      }
+    ]
+  },
+  "ds864_area_c_accessi_mensili_marzo_2019": {
+    "title": "AREA C: accessi mensili marzo 2019",
+    "name": "ds864_area_c_accessi_mensili_marzo_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:32.863383",
+    "url": "https://dati.comune.milano.it/dataset/ds864_area_c_accessi_mensili_marzo_2019",
+    "resources": [
+      {
+        "name": "ds864_ingressi_areac_2019_3.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/44e6aa44-19c9-4076-9ee3-67aa399a85d4/resource/8c77cae5-16c2-4ddc-9a7b-89f6cdc34f72/download/ds864_ingressi_areac_2019_3.zip",
+        "modified": "2019-09-06T20:28:09.431270"
+      }
+    ]
+  },
+  "ds865_area_c_accessi_mensili_aprile_2019": {
+    "title": "AREA C: accessi mensili aprile 2019",
+    "name": "ds865_area_c_accessi_mensili_aprile_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:31.945194",
+    "url": "https://dati.comune.milano.it/dataset/ds865_area_c_accessi_mensili_aprile_2019",
+    "resources": [
+      {
+        "name": "ds865_ingressi_areac_2019_4.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/a5087d39-3005-46c3-a11b-6a6fd3f7d2ad/resource/f6d003ae-4486-41dc-83a2-b1e4d6c3bb34/download/ds865_ingressi_areac_2019_4.zip",
+        "modified": "2019-09-06T20:28:22.594442"
+      }
+    ]
+  },
+  "ds866_area_c_accessi_mensili_maggio_2019": {
+    "title": "AREA C: accessi mensili maggio 2019",
+    "name": "ds866_area_c_accessi_mensili_maggio_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:31.129432",
+    "url": "https://dati.comune.milano.it/dataset/ds866_area_c_accessi_mensili_maggio_2019",
+    "resources": [
+      {
+        "name": "ds866_ingressi_areac_2019_5.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/4ab0cbb9-04f4-463c-82ca-1933d9097c0a/resource/d4389cc6-97d0-405a-88c8-9be6daa4cb85/download/ds866_ingressi_areac_2019_5.zip",
+        "modified": "2019-09-06T20:28:36.557837"
+      }
+    ]
+  },
+  "ds867_area_c_accessi_mensili_giugno_2019": {
+    "title": "AREA C: accessi mensili giugno 2019",
+    "name": "ds867_area_c_accessi_mensili_giugno_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:30.289589",
+    "url": "https://dati.comune.milano.it/dataset/ds867_area_c_accessi_mensili_giugno_2019",
+    "resources": [
+      {
+        "name": "ds867_ingressi_areac_2019_6.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/2766bad4-7404-4e92-af18-463d925422e9/resource/625d7d5c-9be5-465f-ba58-49576101fe8b/download/ds867_ingressi_areac_2019_6.zip",
+        "modified": "2019-09-06T20:28:49.229166"
+      }
+    ]
+  },
+  "ds868_area_c_accessi_mensili_luglio_2019": {
+    "title": "AREA C: accessi mensili luglio 2019",
+    "name": "ds868_area_c_accessi_mensili_luglio_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:29.428629",
+    "url": "https://dati.comune.milano.it/dataset/ds868_area_c_accessi_mensili_luglio_2019",
+    "resources": [
+      {
+        "name": "ds868_ingressi_areac_2019_7.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/ffd6f903-b707-4ae9-9a7a-93f194c94656/resource/461922d0-6a98-465a-9ed4-0370ce78f6ea/download/ds868_ingressi_areac_2019_7.zip",
+        "modified": "2019-09-06T20:29:04.288163"
+      }
+    ]
+  },
+  "ds869_area_c_accessi_mensili_settembre_2016": {
+    "title": "AREA C: accessi mensili settembre 2016",
+    "name": "ds869_area_c_accessi_mensili_settembre_2016",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:26.278954",
+    "url": "https://dati.comune.milano.it/dataset/ds869_area_c_accessi_mensili_settembre_2016",
+    "resources": [
+      {
+        "name": "ds869_ingressi_areac_2016_9.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/6221ec4c-3ac9-4f3d-994f-67c6cd3e1146/resource/0aac77f6-abf0-42ad-88f8-c886f0bfbaa5/download/ds869_ingressi_areac_2016_9.zip",
+        "modified": "2019-09-06T20:20:40.970196"
+      }
+    ]
+  },
+  "ds870_area_c_accessi_mensili_ottobre_2016": {
+    "title": "AREA C: accessi mensili ottobre 2016",
+    "name": "ds870_area_c_accessi_mensili_ottobre_2016",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:25.270032",
+    "url": "https://dati.comune.milano.it/dataset/ds870_area_c_accessi_mensili_ottobre_2016",
+    "resources": [
+      {
+        "name": "ds870_ingressi_areac_2016_10.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/e4491441-25d0-4bd0-bdf9-883abddde27b/resource/cd12061f-f105-41c1-97af-4cb37394e738/download/ds870_ingressi_areac_2016_10.zip",
+        "modified": "2019-09-06T20:21:08.871626"
+      }
+    ]
+  },
+  "ds871_area_c_accessi_mensili_novembre_2016": {
+    "title": "AREA C: accessi mensili novembre 2016",
+    "name": "ds871_area_c_accessi_mensili_novembre_2016",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:24.415101",
+    "url": "https://dati.comune.milano.it/dataset/ds871_area_c_accessi_mensili_novembre_2016",
+    "resources": [
+      {
+        "name": "ds871_ingressi_areac_2016_11.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/ff1bbf28-1f5e-48c2-9834-119f6c36c629/resource/5fdda338-a425-4add-a620-674f194da071/download/ds871_ingressi_areac_2016_11.zip",
+        "modified": "2019-09-06T20:21:23.523992"
+      }
+    ]
+  },
+  "ds872_area_c_accessi_mensili_dicembre_2016": {
+    "title": "AREA C: accessi mensili dicembre 2016",
+    "name": "ds872_area_c_accessi_mensili_dicembre_2016",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:23.475310",
+    "url": "https://dati.comune.milano.it/dataset/ds872_area_c_accessi_mensili_dicembre_2016",
+    "resources": [
+      {
+        "name": "ds872_ingressi_areac_2016_12.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/ff00ade6-81a8-4489-95fa-d567a9f354b0/resource/45d20473-bf4b-4cda-a33b-cecacc2be112/download/ds872_ingressi_areac_2016_12.zip",
+        "modified": "2019-09-06T20:21:40.397665"
+      }
+    ]
+  },
+  "ds873_area_c_accessi_mensili_gennaio_2017": {
+    "title": "AREA C: accessi mensili gennaio 2017",
+    "name": "ds873_area_c_accessi_mensili_gennaio_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:22.577311",
+    "url": "https://dati.comune.milano.it/dataset/ds873_area_c_accessi_mensili_gennaio_2017",
+    "resources": [
+      {
+        "name": "ds873_ingressi_areac_2017_1.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/17350891-e4aa-43dc-b4df-8824fbbbfbed/resource/d2167d59-52d2-44d8-a995-e742f0ef5efa/download/ds873_ingressi_areac_2017_1.zip",
+        "modified": "2019-09-06T20:21:56.400502"
+      }
+    ]
+  },
+  "ds874_area_c_accessi_mensili_febbraio_2017": {
+    "title": "AREA C: accessi mensili febbraio 2017",
+    "name": "ds874_area_c_accessi_mensili_febbraio_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:21.575675",
+    "url": "https://dati.comune.milano.it/dataset/ds874_area_c_accessi_mensili_febbraio_2017",
+    "resources": [
+      {
+        "name": "ds874_ingressi_areac_2017_2.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/2d73fa8e-d8d7-4db0-b5c8-299c7836bf22/resource/5de1105f-6acb-4bf9-a557-0bede7481867/download/ds874_ingressi_areac_2017_2.zip",
+        "modified": "2019-09-06T20:22:12.377180"
+      }
+    ]
+  },
+  "ds875_area_c_accessi_mensili_marzo_2017": {
+    "title": "AREA C: accessi mensili marzo 2017",
+    "name": "ds875_area_c_accessi_mensili_marzo_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:20.603738",
+    "url": "https://dati.comune.milano.it/dataset/ds875_area_c_accessi_mensili_marzo_2017",
+    "resources": [
+      {
+        "name": "ds875_ingressi_areac_2017_3.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/f78c3063-6216-4cfc-9f8f-ed2dce8ae9c9/resource/ed18dea2-f146-4496-a964-39100367b217/download/ds875_ingressi_areac_2017_3.zip",
+        "modified": "2019-09-06T20:22:30.191104"
+      }
+    ]
+  },
+  "ds876_area_c_accessi_mensili_aprile_2017": {
+    "title": "AREA C: accessi mensili aprile 2017",
+    "name": "ds876_area_c_accessi_mensili_aprile_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:19.547608",
+    "url": "https://dati.comune.milano.it/dataset/ds876_area_c_accessi_mensili_aprile_2017",
+    "resources": [
+      {
+        "name": "ds876_ingressi_areac_2017_4.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/63fd0404-c65b-4f11-b4e7-0a9073a0c4ad/resource/6da9cbf5-7a23-4da3-8fbf-0e49a5e385ea/download/ds876_ingressi_areac_2017_4.zip",
+        "modified": "2019-09-06T20:22:44.746265"
+      }
+    ]
+  },
+  "ds877_area_c_accessi_mensili_maggio_2017": {
+    "title": "AREA C: accessi mensili maggio 2017",
+    "name": "ds877_area_c_accessi_mensili_maggio_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:18.566707",
+    "url": "https://dati.comune.milano.it/dataset/ds877_area_c_accessi_mensili_maggio_2017",
+    "resources": [
+      {
+        "name": "ds877_ingressi_areac_2017_5.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/41f36e0d-bef5-48d7-b636-6ce8c0507bb0/resource/ee599519-b8fb-4974-8762-725e47b0ab54/download/ds877_ingressi_areac_2017_5.zip",
+        "modified": "2019-09-06T20:23:00.038706"
+      }
+    ]
+  },
+  "ds878_area_c_accessi_mensili_giugno_2017": {
+    "title": "AREA C: accessi mensili giugno 2017",
+    "name": "ds878_area_c_accessi_mensili_giugno_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:17.601802",
+    "url": "https://dati.comune.milano.it/dataset/ds878_area_c_accessi_mensili_giugno_2017",
+    "resources": [
+      {
+        "name": "ds878_ingressi_areac_2017_6.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/77a7e1fe-dcba-458f-a071-a60ce8ba0d24/resource/ad3bdf8c-b6e6-42b9-b3f3-90d7d42efaa6/download/ds878_ingressi_areac_2017_6.zip",
+        "modified": "2019-09-06T20:23:15.418341"
+      }
+    ]
+  },
+  "ds879_area_c_accessi_mensili_luglio_2017": {
+    "title": "AREA C: accessi mensili luglio 2017",
+    "name": "ds879_area_c_accessi_mensili_luglio_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:16.546788",
+    "url": "https://dati.comune.milano.it/dataset/ds879_area_c_accessi_mensili_luglio_2017",
+    "resources": [
+      {
+        "name": "ds879_ingressi_areac_2017_7.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/1a5bcb92-09e2-4342-8f8b-f2f8db862996/resource/5e757171-9eba-4c49-9175-da732488d92e/download/ds879_ingressi_areac_2017_7.zip",
+        "modified": "2019-09-06T20:23:31.679590"
+      }
+    ]
+  },
+  "ds880_area_c_accessi_mensili_agosto_2017": {
+    "title": "AREA C: accessi mensili agosto 2017",
+    "name": "ds880_area_c_accessi_mensili_agosto_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:15.667495",
+    "url": "https://dati.comune.milano.it/dataset/ds880_area_c_accessi_mensili_agosto_2017",
+    "resources": [
+      {
+        "name": "ds880_ingressi_areac_2017_8.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/ab4fc9b0-12e6-43c4-ac09-6a32e64afacc/resource/f2b54ef5-f78c-4b4e-a6a5-38d55d9f735e/download/ds880_ingressi_areac_2017_8.zip",
+        "modified": "2019-09-06T20:23:42.479916"
+      }
+    ]
+  },
+  "ds881_area_c_accessi_mensili_settembre_2017": {
+    "title": "AREA C: accessi mensili settembre 2017",
+    "name": "ds881_area_c_accessi_mensili_settembre_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:14.795554",
+    "url": "https://dati.comune.milano.it/dataset/ds881_area_c_accessi_mensili_settembre_2017",
+    "resources": [
+      {
+        "name": "ds881_ingressi_areac_2017_9.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/320f5acc-de7c-4f9e-9e0d-8e1f1905d5c4/resource/c6442360-1ae7-4988-b8b8-db3de0a815cc/download/ds881_ingressi_areac_2017_9.zip",
+        "modified": "2019-09-06T20:23:58.179671"
+      }
+    ]
+  },
+  "ds882_area_c_accessi_mensili_ottobre_2017": {
+    "title": "AREA C: accessi mensili ottobre 2017",
+    "name": "ds882_area_c_accessi_mensili_ottobre_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:13.882438",
+    "url": "https://dati.comune.milano.it/dataset/ds882_area_c_accessi_mensili_ottobre_2017",
+    "resources": [
+      {
+        "name": "ds882_ingressi_areac_2017_10.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/171081ca-62a1-4d25-bf01-2fef9bed31ea/resource/01bc7b9d-0e40-4238-a3dc-262bdb68753d/download/ds882_ingressi_areac_2017_10.zip",
+        "modified": "2019-09-06T20:24:13.004111"
+      }
+    ]
+  },
+  "ds883_area_c_accessi_mensili_novembre_2017": {
+    "title": "AREA C: accessi mensili novembre 2017",
+    "name": "ds883_area_c_accessi_mensili_novembre_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:12.987338",
+    "url": "https://dati.comune.milano.it/dataset/ds883_area_c_accessi_mensili_novembre_2017",
+    "resources": [
+      {
+        "name": "ds883_ingressi_areac_2017_11.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/35578b80-ad62-4b7d-b88b-7ac151053d59/resource/4f8a059f-b62c-4f58-a57b-0cc426c15fdf/download/ds883_ingressi_areac_2017_11.zip",
+        "modified": "2019-09-06T20:24:27.180142"
+      }
+    ]
+  },
+  "ds884_area_c_accessi_mensili_dicembre_2017": {
+    "title": "AREA C: accessi mensili dicembre 2017",
+    "name": "ds884_area_c_accessi_mensili_dicembre_2017",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:12.090451",
+    "url": "https://dati.comune.milano.it/dataset/ds884_area_c_accessi_mensili_dicembre_2017",
+    "resources": [
+      {
+        "name": "ds884_ingressi_areac_2017_12.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/e2c1f81d-aa7f-4b21-87c1-c2fdc73fa9b9/resource/b02117de-33fc-44f3-bf78-51012af61983/download/ds884_ingressi_areac_2017_12.zip",
+        "modified": "2019-09-06T20:24:40.639442"
+      }
+    ]
+  },
+  "ds885_area_c_accessi_mensili_gennaio_2018": {
+    "title": "AREA C: accessi mensili gennaio 2018",
+    "name": "ds885_area_c_accessi_mensili_gennaio_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:11.010740",
+    "url": "https://dati.comune.milano.it/dataset/ds885_area_c_accessi_mensili_gennaio_2018",
+    "resources": [
+      {
+        "name": "ds885_ingressi_areac_2018_1.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/e5aaf7d2-dd30-4706-a059-8a4e5de209fb/resource/06c5ab4f-e460-4515-b861-0f4047a815af/download/ds885_ingressi_areac_2018_1.zip",
+        "modified": "2019-09-06T20:24:53.950680"
+      }
+    ]
+  },
+  "ds886_area_c_accessi_mensili_febbraio_2018": {
+    "title": "AREA C: accessi mensili febbraio 2018",
+    "name": "ds886_area_c_accessi_mensili_febbraio_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:10.221584",
+    "url": "https://dati.comune.milano.it/dataset/ds886_area_c_accessi_mensili_febbraio_2018",
+    "resources": [
+      {
+        "name": "ds886_ingressi_areac_2018_2.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/c743d1a2-343a-474e-ac13-b8855c27904e/resource/423da2bc-a3fb-4297-9700-d8e423605c0c/download/ds886_ingressi_areac_2018_2.zip",
+        "modified": "2019-09-06T20:25:07.419133"
+      }
+    ]
+  },
+  "ds887_area_c_accessi_mensili_marzo_2018": {
+    "title": "AREA C: accessi mensili marzo 2018",
+    "name": "ds887_area_c_accessi_mensili_marzo_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:09.334023",
+    "url": "https://dati.comune.milano.it/dataset/ds887_area_c_accessi_mensili_marzo_2018",
+    "resources": [
+      {
+        "name": "ds887_ingressi_areac_2018_3.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/10713ab6-9e4e-4227-947b-8d46ec35869b/resource/296ce181-c57e-480c-aec7-5663e0543b4a/download/ds887_ingressi_areac_2018_3.zip",
+        "modified": "2019-09-06T20:25:22.219699"
+      }
+    ]
+  },
+  "ds888_area_c_accessi_mensili_aprile_2018": {
+    "title": "AREA C: accessi mensili aprile 2018",
+    "name": "ds888_area_c_accessi_mensili_aprile_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:08.441484",
+    "url": "https://dati.comune.milano.it/dataset/ds888_area_c_accessi_mensili_aprile_2018",
+    "resources": [
+      {
+        "name": "ds888_ingressi_areac_2018_4.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/7258f1ad-cf0e-4077-8d5e-36f6aa28555e/resource/4988182a-311a-4160-b879-65b03e8b5830/download/ds888_ingressi_areac_2018_4.zip",
+        "modified": "2019-09-06T20:25:41.909590"
+      }
+    ]
+  },
+  "ds889_area_c_accessi_mensili_maggio_2018": {
+    "title": "AREA C: accessi mensili maggio 2018",
+    "name": "ds889_area_c_accessi_mensili_maggio_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:07.576427",
+    "url": "https://dati.comune.milano.it/dataset/ds889_area_c_accessi_mensili_maggio_2018",
+    "resources": [
+      {
+        "name": "ds889_ingressi_areac_2018_5.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/b140223f-5f7f-4949-8277-4efd0196c14a/resource/b171feff-8d1c-41f2-8fef-81cf29850d47/download/ds889_ingressi_areac_2018_5.zip",
+        "modified": "2019-09-06T20:25:55.041432"
+      }
+    ]
+  },
+  "ds890_area_c_accessi_mensili_giugno_2018": {
+    "title": "AREA C: accessi mensili giugno 2018",
+    "name": "ds890_area_c_accessi_mensili_giugno_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:06.723250",
+    "url": "https://dati.comune.milano.it/dataset/ds890_area_c_accessi_mensili_giugno_2018",
+    "resources": [
+      {
+        "name": "ds890_ingressi_areac_2018_6.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/b65eb5aa-41d3-4820-b396-f46dcf4dbf01/resource/bb418d5d-4f8a-4cdb-b35d-f712dfbcae2d/download/ds890_ingressi_areac_2018_6.zip",
+        "modified": "2019-09-06T20:26:07.180495"
+      }
+    ]
+  },
+  "ds891_area_c_accessi_mensili_luglio_2018": {
+    "title": "AREA C: accessi mensili luglio 2018",
+    "name": "ds891_area_c_accessi_mensili_luglio_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:05.897214",
+    "url": "https://dati.comune.milano.it/dataset/ds891_area_c_accessi_mensili_luglio_2018",
+    "resources": [
+      {
+        "name": "ds891_ingressi_areac_2018_7.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/e7b05d58-9538-418b-8ca7-052084adf301/resource/388e3bd0-1901-40c6-99ac-cd3ba42d05cf/download/ds891_ingressi_areac_2018_7.zip",
+        "modified": "2019-09-06T20:26:19.440252"
+      }
+    ]
+  },
+  "ds892_area_c_accessi_mensili_agosto_2018": {
+    "title": "AREA C: accessi mensili agosto 2018",
+    "name": "ds892_area_c_accessi_mensili_agosto_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:04.967774",
+    "url": "https://dati.comune.milano.it/dataset/ds892_area_c_accessi_mensili_agosto_2018",
+    "resources": [
+      {
+        "name": "ds892_ingressi_areac_2018_8.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/c555a129-7c99-478d-87e4-6e0761ca3e3b/resource/1dccf756-3b9b-46f7-a4ab-50842fb28dc7/download/ds892_ingressi_areac_2018_8.zip",
+        "modified": "2019-09-06T20:26:27.644897"
+      }
+    ]
+  },
+  "ds893_area_c_accessi_mensili_settembre_2018": {
+    "title": "AREA C: accessi mensili settembre 2018",
+    "name": "ds893_area_c_accessi_mensili_settembre_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:04.106323",
+    "url": "https://dati.comune.milano.it/dataset/ds893_area_c_accessi_mensili_settembre_2018",
+    "resources": [
+      {
+        "name": "ds893_ingressi_areac_2018_9.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/c847045d-efde-44b9-b0ea-5341410ff553/resource/d12f4ebe-fea7-4155-a63c-d2147988a90a/download/ds893_ingressi_areac_2018_9.zip",
+        "modified": "2019-09-06T20:26:49.841578"
+      }
+    ]
+  },
+  "ds894_area_c_accessi_mensili_ottobre_2018": {
+    "title": "AREA C: accessi mensili ottobre 2018",
+    "name": "ds894_area_c_accessi_mensili_ottobre_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:02.972815",
+    "url": "https://dati.comune.milano.it/dataset/ds894_area_c_accessi_mensili_ottobre_2018",
+    "resources": [
+      {
+        "name": "ds894_ingressi_areac_2018_10.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/7f2ebe59-31ab-4719-9d2b-2db64048d9f1/resource/ed12c3c6-6d30-44f7-a1d0-7ec0d2713782/download/ds894_ingressi_areac_2018_10.zip",
+        "modified": "2019-09-06T20:27:03.792041"
+      }
+    ]
+  },
+  "ds895_area_c_accessi_mensili_novembre_2018": {
+    "title": "AREA C: accessi mensili novembre 2018",
+    "name": "ds895_area_c_accessi_mensili_novembre_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:02.070606",
+    "url": "https://dati.comune.milano.it/dataset/ds895_area_c_accessi_mensili_novembre_2018",
+    "resources": [
+      {
+        "name": "ds895_ingressi_areac_2018_11.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/73a5868c-afe2-45b5-a003-4d6cadf241e2/resource/526dc39a-3834-4cd7-8fca-5ce750785ecc/download/ds895_ingressi_areac_2018_11.zip",
+        "modified": "2019-09-06T20:27:16.043633"
+      }
+    ]
+  },
+  "ds896_area_c_accessi_mensili_dicembre_2018": {
+    "title": "AREA C: accessi mensili dicembre 2018",
+    "name": "ds896_area_c_accessi_mensili_dicembre_2018",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:01.266170",
+    "url": "https://dati.comune.milano.it/dataset/ds896_area_c_accessi_mensili_dicembre_2018",
+    "resources": [
+      {
+        "name": "ds896_ingressi_areac_2018_12.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/e0e472f7-7ea7-417d-a77e-565e9d5e093e/resource/afaa97ef-e52b-4ce6-bccb-cf888c2bf5bc/download/ds896_ingressi_areac_2018_12.zip",
+        "modified": "2019-09-06T20:27:28.470830"
+      }
+    ]
+  },
+  "ds899_area_c_accessi_mensili_agosto_2019": {
+    "title": "AREA C: accessi mensili agosto 2019",
+    "name": "ds899_area_c_accessi_mensili_agosto_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:24:00.401521",
+    "url": "https://dati.comune.milano.it/dataset/ds899_area_c_accessi_mensili_agosto_2019",
+    "resources": [
+      {
+        "name": "ds899_ingressi_areac_2019_08.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/cbdfdba8-7e64-4176-b4e2-4ca5398adb11/resource/eea01242-cdec-47b4-b61c-253ee74e5c83/download/ds899_ingressi_areac_2019_08.zip",
+        "modified": "2023-10-25T15:05:33.667321"
+      }
+    ]
+  },
+  "ds904_area_c_accessi_mensili_settembre_2019": {
+    "title": "AREA C: accessi mensili settembre 2019",
+    "name": "ds904_area_c_accessi_mensili_settembre_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:23:52.191338",
+    "url": "https://dati.comune.milano.it/dataset/ds904_area_c_accessi_mensili_settembre_2019",
+    "resources": [
+      {
+        "name": "ds904_ingressi_areac_2019_09.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/cbcea3f4-7dcc-4515-b724-1deaa2890377/resource/8e3b45b1-11c7-4497-8209-2d448f5a22c0/download/ingressi_areac_2019_09.zip",
+        "modified": "2020-02-10T14:37:39.431900"
+      }
+    ]
+  },
+  "ds907_area_c_accessi_mensili_ottobre_2019": {
+    "title": "AREA C: accessi mensili ottobre 2019",
+    "name": "ds907_area_c_accessi_mensili_ottobre_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:23:48.604528",
+    "url": "https://dati.comune.milano.it/dataset/ds907_area_c_accessi_mensili_ottobre_2019",
+    "resources": [
+      {
+        "name": "ds907_ingressi_areac_2019_10.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/b968e4a9-8dc6-49fc-8875-b69002bfad56/resource/95149eb5-b993-431b-8d84-6c034995b3d0/download/ingressi_areac_2019_10.zip",
+        "modified": "2020-02-10T14:37:37.772405"
+      }
+    ]
+  },
+  "ds51_trafficotrasporti_aree_pedonali_ztl": {
+    "title": "Aree pedonali e ZTL",
+    "name": "ds51_trafficotrasporti_aree_pedonali_ztl",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:34:05.257844",
+    "url": "https://dati.comune.milano.it/dataset/ds51_trafficotrasporti_aree_pedonali_ztl",
+    "resources": [
+      {
+        "name": "ds51_disciplina_aree.geojson",
+        "format": "GeoJSON",
+        "url": "https://dati.comune.milano.it/dataset/d7d9179a-8228-427f-9c86-1e30154be4fe/resource/d788b26b-31b4-4e57-992d-276a1280c8c2/download/disciplina_aree.geojson",
+        "modified": "2023-05-02T09:34:01.617124"
+      },
+      {
+        "name": "ds51_disciplina_aree.zip",
+        "format": "SHP",
+        "url": "https://dati.comune.milano.it/dataset/d7d9179a-8228-427f-9c86-1e30154be4fe/resource/f78eeb29-231f-4c14-9fab-6eacc742db9a/download/disciplina_aree_shp.zip",
+        "modified": "2023-05-02T09:34:05.417171"
+      },
+      {
+        "name": "ds51_disciplina_aree.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/d7d9179a-8228-427f-9c86-1e30154be4fe/resource/3a9418ff-ceb1-436a-aa05-acb5f05166e2/download/disciplina_aree.csv",
+        "modified": "2023-05-02T09:34:09.099081"
+      }
+    ]
+  },
+  "ds923_area_c_accessi_mensili_novembre_2019": {
+    "title": "AREA C: accessi mensili novembre 2019",
+    "name": "ds923_area_c_accessi_mensili_novembre_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:23:33.722411",
+    "url": "https://dati.comune.milano.it/dataset/ds923_area_c_accessi_mensili_novembre_2019",
+    "resources": [
+      {
+        "name": "ds923_ingressi_areac_2019_11.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/64382029-5f30-400a-a730-7ac4475d3354/resource/6c224bb7-e75c-4d52-8b15-fcda97c5cd1c/download/ingressi_areac_2019_11.zip",
+        "modified": "2020-02-10T14:37:36.274392"
+      }
+    ]
+  },
+  "ds932_area_c_accessi_mensili_dicembre_2019": {
+    "title": "AREA C: accessi mensili dicembre 2019",
+    "name": "ds932_area_c_accessi_mensili_dicembre_2019",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:23:27.715932",
+    "url": "https://dati.comune.milano.it/dataset/ds932_area_c_accessi_mensili_dicembre_2019",
+    "resources": [
+      {
+        "name": "ds932_ingressi_areac_2019_12.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/96d4b3a3-03f4-41f7-8ae9-21aacd499523/resource/df9708ec-fa8a-4d96-a9bc-04f9a634af0a/download/ingressi_areac_2019_12.zip",
+        "modified": "2020-02-10T14:36:20.137602"
+      }
+    ]
+  },
+  "ds935_area_c_accessi_mensili_gennaio_2020": {
+    "title": "AREA C: accessi mensili gennaio 2020",
+    "name": "ds935_area_c_accessi_mensili_gennaio_2020",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:23:23.955911",
+    "url": "https://dati.comune.milano.it/dataset/ds935_area_c_accessi_mensili_gennaio_2020",
+    "resources": [
+      {
+        "name": "ds935_ingressi_areac_2020_01.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/52731236-8f2b-4f93-ac2e-eb633a8b7356/resource/52e3ae87-ff57-4133-8ff3-9e60a54249a9/download/ds935_ingressi_areac_2020_01.zip",
+        "modified": "2020-02-25T06:32:16.273150"
+      }
+    ]
+  },
+  "ds958_area_c_accessi_mensili_febbraio_2020": {
+    "title": "AREA C: accessi mensili febbraio 2020",
+    "name": "ds958_area_c_accessi_mensili_febbraio_2020",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:23:00.329953",
+    "url": "https://dati.comune.milano.it/dataset/ds958_area_c_accessi_mensili_febbraio_2020",
+    "resources": [
+      {
+        "name": "ds958_ingressi_areac_2020_02.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/4621b328-27a7-4a6e-b462-9f3062a4925a/resource/d2b651f9-f53e-407f-85e1-e893aa066364/download/ds958_ingressi_areac_2020_02.zip",
+        "modified": "2020-03-25T06:32:06.960922"
+      }
+    ]
+  },
+  "ds1070_area-c-accessi-mensili-marzo-2020": {
+    "title": "AREA C: accessi mensili marzo 2020",
+    "name": "ds1070_area-c-accessi-mensili-marzo-2020",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:21:13.146894",
+    "url": "https://dati.comune.milano.it/dataset/ds1070_area-c-accessi-mensili-marzo-2020",
+    "resources": [
+      {
+        "name": "ds1070_ingressi_areac_2020_03.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/6d3ee57c-8f82-4e0a-8552-b772e5de0729/resource/3eeaa186-216a-4302-bbef-77a77a7ea4b6/download/ds1070_ingressi_areac_2020_03.zip",
+        "modified": "2020-04-25T05:31:40.219106"
+      }
+    ]
+  },
+  "ds1084_area-c-accessi-mensili-aprile-2020": {
+    "title": "AREA C: accessi mensili aprile 2020",
+    "name": "ds1084_area-c-accessi-mensili-aprile-2020",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:20:59.952938",
+    "url": "https://dati.comune.milano.it/dataset/ds1084_area-c-accessi-mensili-aprile-2020",
+    "resources": [
+      {
+        "name": "ds1084_ingressi_areac_2020_04.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/81e31dec-f05d-4e67-9302-89bb4263245b/resource/035c2e3a-6564-4b58-b70d-4f961783b4a2/download/ds1084_ingressi_areac_2020_04.zip",
+        "modified": "2020-05-25T05:31:23.102044"
+      }
+    ]
+  },
+  "ds1297_area-c-accessi-mensili-maggio-2020": {
+    "title": "AREA C: accessi mensili maggio 2020",
+    "name": "ds1297_area-c-accessi-mensili-maggio-2020",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:17:42.087554",
+    "url": "https://dati.comune.milano.it/dataset/ds1297_area-c-accessi-mensili-maggio-2020",
+    "resources": [
+      {
+        "name": "ds1297_ingressi_areac_2020_05.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/dd135d4c-b6e5-4e72-89c4-9643c2e81f3a/resource/0ec4e361-0194-4b89-b957-fe981a4c64b2/download/ds1297_ingressi_areac_2020_05.zip",
+        "modified": "2020-06-25T05:32:13.096839"
+      }
+    ]
+  },
+  "ds1325_area-c-accessi-mensili-giugno-2020": {
+    "title": "AREA C: accessi mensili giugno 2020",
+    "name": "ds1325_area-c-accessi-mensili-giugno-2020",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:17:24.844769",
+    "url": "https://dati.comune.milano.it/dataset/ds1325_area-c-accessi-mensili-giugno-2020",
+    "resources": [
+      {
+        "name": "ds1325_ingressi_areac_2020_06.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/c462eb72-3aa1-46cf-bdd2-574a8715b617/resource/a5fe21eb-5906-44c6-8c0e-60d32ab5d61a/download/ds1325_ingressi_areac_2020_06.zip",
+        "modified": "2020-07-25T05:32:29.534847"
+      }
+    ]
+  },
+  "ds1328_area-c-accessi-mensili-luglio-2020": {
+    "title": "AREA C: accessi mensili luglio 2020",
+    "name": "ds1328_area-c-accessi-mensili-luglio-2020",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:17:22.101454",
+    "url": "https://dati.comune.milano.it/dataset/ds1328_area-c-accessi-mensili-luglio-2020",
+    "resources": [
+      {
+        "name": "ds1328_ingressi_areac_2020_07.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/1a1390c7-33f5-481b-aef7-31231c3d0665/resource/1d88c638-b309-47fe-80ad-e15646253670/download/ds1328_ingressi_areac_2020_07.zip",
+        "modified": "2020-08-25T05:32:20.543058"
+      }
+    ]
+  },
+  "ds1330_area-c-accessi-mensili-agosto-2020": {
+    "title": "AREA C: accessi mensili agosto 2020",
+    "name": "ds1330_area-c-accessi-mensili-agosto-2020",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:17:20.278428",
+    "url": "https://dati.comune.milano.it/dataset/ds1330_area-c-accessi-mensili-agosto-2020",
+    "resources": [
+      {
+        "name": "ds1330_ingressi_areac_2020_08.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/7bddc13a-87f6-4178-aa0c-2f178e0e6256/resource/19c6dd7b-8a24-4719-807b-6ecb53144883/download/ds1330_ingressi_areac_2020_08.zip",
+        "modified": "2021-05-10T16:59:12.023649"
+      }
+    ]
+  },
+  "ds1443_area-c-accessi-mensili-settembre-2020": {
+    "title": "AREA C: accessi mensili settembre 2020",
+    "name": "ds1443_area-c-accessi-mensili-settembre-2020",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:15:35.251496",
+    "url": "https://dati.comune.milano.it/dataset/ds1443_area-c-accessi-mensili-settembre-2020",
+    "resources": [
+      {
+        "name": "ds1443_ingressi_areac_2020_09.zip",
+        "format": "ZIP",
+        "url": "https://dati.comune.milano.it/dataset/49995322-6863-49e1-8871-698827aefa07/resource/7f762697-3aa0-4d14-9036-8f6e93a58772/download/ds1443_ingressi_areac_2020_09.zip",
+        "modified": "2020-10-25T06:32:42.314715"
+      }
+    ]
+  },
+  "ds1302-comandi-decentrati-della-polizia-locale": {
+    "title": "Comandi Decentrati della Polizia Locale",
+    "name": "ds1302-comandi-decentrati-della-polizia-locale",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-10-12T09:50:45.272221",
+    "url": "https://dati.comune.milano.it/dataset/ds1302-comandi-decentrati-della-polizia-locale",
+    "resources": [
+      {
+        "name": "DS1302_Comandi_decentrati_polizia_locale.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/e0ba53b6-8fca-417a-9fae-21994a38ef67/resource/65fea701-5709-4007-ac98-c2f3937f393b/download/ds1302_comandi_polizia_2026.csv",
+        "modified": "2026-10-08T09:07:59.460615"
+      },
+      {
+        "name": "DS1302_Comandi_decentrati_polizia_locale.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/e0ba53b6-8fca-417a-9fae-21994a38ef67/resource/24a161f5-6f1a-4d78-b251-54bfe45ac0f1/download/ds1302_comandi_polizia_2026.json",
+        "modified": "2026-10-08T09:08:30.788021"
+      },
+      {
+        "name": "DS1302_Comandi_decentrati_polizia_locale.geojson",
+        "format": "GeoJSON",
+        "url": "https://dati.comune.milano.it/dataset/e0ba53b6-8fca-417a-9fae-21994a38ef67/resource/5b0c4f9b-090a-430e-bd89-483723526aff/download/ds1302_comandi_polizia_2026.geojson",
+        "modified": "2026-10-08T09:09:01.129664"
+      }
+    ]
+  },
+  "ds1438_aree_velocita_limitata": {
+    "title": "Aree a velocità limitata",
+    "name": "ds1438_aree_velocita_limitata",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:15:39.749795",
+    "url": "https://dati.comune.milano.it/dataset/ds1438_aree_velocita_limitata",
+    "resources": [
+      {
+        "name": "ds1438_aree_velim.geojson",
+        "format": "GeoJSON",
+        "url": "https://dati.comune.milano.it/dataset/b65a6391-273c-44b8-b1b9-13489550f5ce/resource/aee05bae-7b2f-4d8f-85d6-02755d9d768a/download/aree_velim.geojson",
+        "modified": "2025-02-20T15:45:06.341554"
+      },
+      {
+        "name": "ds1438_aree_velim.zip",
+        "format": "SHP",
+        "url": "https://dati.comune.milano.it/dataset/b65a6391-273c-44b8-b1b9-13489550f5ce/resource/d0b58a53-a18a-48e9-b2d4-52a064a8fc81/download/aree_velim_shp.zip",
+        "modified": "2025-02-20T15:45:10.177505"
+      },
+      {
+        "name": "ds1438_aree_velim.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/b65a6391-273c-44b8-b1b9-13489550f5ce/resource/ed9df488-b4ee-49ba-871b-7100bc42acac/download/aree_velim.csv",
+        "modified": "2025-02-20T15:45:13.831558"
+      }
+    ]
+  },
+  "ds489_open_wifi_2017_distribuzione_per_zona_del_traffico": {
+    "title": "Open WiFi 2017: distribuzione per zona del traffico",
+    "name": "ds489_open_wifi_2017_distribuzione_per_zona_del_traffico",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:28:09.543192",
+    "url": "https://dati.comune.milano.it/dataset/ds489_open_wifi_2017_distribuzione_per_zona_del_traffico",
+    "resources": [
+      {
+        "name": "ds489_wifi_2017-06-09_2017-12-31__-traffic-distribution.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/b155992a-2a17-4d74-989c-d1dea56df6ee/resource/e88a24f9-2a0c-47fc-8098-892e8aeaded1/download/ds489_wifi_2017-06-09_2017-12-31__-traffic-distribution_.csv",
+        "modified": "2020-05-15T14:16:48.616329"
+      },
+      {
+        "name": "ds489_wifi_2017-06-09_2017-12-31__-traffic-distribution.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/b155992a-2a17-4d74-989c-d1dea56df6ee/resource/e6071a7c-89af-4a95-bb9c-03f08136692f/download/ds489_wifi_2017-06-09_2017-12-31__-traffic-distribution_.json",
+        "modified": "2020-07-17T11:25:53.593726"
+      }
+    ]
+  },
+  "ds494_open_wifi_2018_distribuzione_per_zona_del_traffico": {
+    "title": "Open WiFi 2018: distribuzione per zona del traffico",
+    "name": "ds494_open_wifi_2018_distribuzione_per_zona_del_traffico",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:28:04.271387",
+    "url": "https://dati.comune.milano.it/dataset/ds494_open_wifi_2018_distribuzione_per_zona_del_traffico",
+    "resources": [
+      {
+        "name": "ds494_wifi_2018-01-01_2018-12-31__-traffic-distribution.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/6c8c1c04-cd2c-440b-84e6-655afd8e7510/resource/731e2d48-e0e5-451c-8060-aba4716bfa34/download/ds494_wifi_2018-01-01_2018-12-31__-traffic-distribution_.csv",
+        "modified": "2020-05-15T14:10:22.377549"
+      },
+      {
+        "name": "ds494_wifi_2018-01-01_2018-12-31__-traffic-distribution.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/6c8c1c04-cd2c-440b-84e6-655afd8e7510/resource/c975ade3-f638-4fa6-a119-08b7fd6cde7d/download/ds494_wifi_2018-01-01_2018-12-31__-traffic-distribution_.json",
+        "modified": "2020-07-17T11:25:38.254601"
+      }
+    ]
+  },
+  "ds499_open_wifi_2019_distribuzione_per_zona_del_traffico": {
+    "title": "Open WiFi 2019: distribuzione per zona del traffico",
+    "name": "ds499_open_wifi_2019_distribuzione_per_zona_del_traffico",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:27:59.633225",
+    "url": "https://dati.comune.milano.it/dataset/ds499_open_wifi_2019_distribuzione_per_zona_del_traffico",
+    "resources": [
+      {
+        "name": "DS499_od_openwifi_2019-01-01_2019-10-21__-traffic-distribution.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/536baa1d-9710-4fed-81d5-d666323a4281/resource/2a7fc838-6e32-4152-98fc-971cbd46d333/download/od_2019-11-07_openwifi_2019-01-01_2019-11-06__-traffic-distribution.csv",
+        "modified": "2019-11-07T02:00:32.774246"
+      },
+      {
+        "name": "DS499_od_openwifi_2019-01-01_2019-10-21__-traffic-distribution.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/536baa1d-9710-4fed-81d5-d666323a4281/resource/2a54e97b-1202-44da-b4f7-c8ac77a5f91c/download/od_2019-11-05_openwifi_2019-01-01_2019-11-04__-traffic-distribution.json",
+        "modified": "2019-11-05T02:01:31.869711"
+      }
+    ]
+  },
+  "ds920-openwifimilano-sessiondownloadtraffic": {
+    "title": "Open Wifi Milano: Traffico in download giornaliero",
+    "name": "ds920-openwifimilano-sessiondownloadtraffic",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-12-02T22:03:41.193811",
+    "url": "https://dati.comune.milano.it/dataset/ds920-openwifimilano-sessiondownloadtraffic",
+    "resources": [
+      {
+        "name": "DS920_20261202-230110_sessionDownloadTraffic.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/dcbfaa3b-0cbc-4e82-8b45-a6c3286e4923/resource/2670e2a7-c189-4ad1-8605-4e94d3af1f5a/download/20261202-230110_sessiondownloadtraffic.csv",
+        "modified": "2026-12-02T00:00:00"
+      },
+      {
+        "name": "DS920_20261202-230110_sessionDownloadTraffic.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/dcbfaa3b-0cbc-4e82-8b45-a6c3286e4923/resource/c0705964-f138-45f1-9234-7ac161319a0e/download/20261202-230110_sessiondownloadtraffic.json",
+        "modified": "2026-12-02T22:03:24.569508"
+      }
+    ]
+  },
+  "ds922-openwifimilano-sessionuploadtraffic": {
+    "title": "Open Wifi Milano: Traffico in upload giornaliero",
+    "name": "ds922-openwifimilano-sessionuploadtraffic",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-12-02T22:01:56.418770",
+    "url": "https://dati.comune.milano.it/dataset/ds922-openwifimilano-sessionuploadtraffic",
+    "resources": [
+      {
+        "name": "DS922_20261202-230110_sessionUploadTraffic.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/faa82634-88be-4997-bdd9-d15ed4044172/resource/da1c8167-54e1-4eea-ac29-8658bcde2a16/download/20261202-230110_sessionuploadtraffic.csv",
+        "modified": "2026-12-02T22:01:45.868258"
+      },
+      {
+        "name": "DS922_20261101-230111_sessionUploadTraffic.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/faa82634-88be-4997-bdd9-d15ed4044172/resource/0e2aa502-5b36-4140-9eac-6bd08d95d36e/download/20261101-230111_sessionuploadtraffic.json",
+        "modified": "2026-11-01T22:04:44.064744"
+      }
+    ]
+  },
+  "ds1426_elezioni-referendum-cittadino-su-riduzione-del-traffico-del": {
+    "title": "Elezioni: Referendum Cittadino su Riduzione del traffico del 12/06/2011: Risultati di Sezione",
+    "name": "ds1426_elezioni-referendum-cittadino-su-riduzione-del-traffico-del",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:15:51.269747",
+    "url": "https://dati.comune.milano.it/dataset/ds1426_elezioni-referendum-cittadino-su-riduzione-del-traffico-del",
+    "resources": [
+      {
+        "name": "ds1426_20110612_Voti_E21.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/36f6104c-076e-4238-89f6-778ea35fc5d6/resource/f50acab6-b401-422b-9877-f57b983ebc15/download/ds1426_20110612_voti_e21.csv",
+        "modified": "2020-10-01T16:04:19.579428"
+      },
+      {
+        "name": "ds1426_20110612_voti_e21.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/36f6104c-076e-4238-89f6-778ea35fc5d6/resource/00248ea2-7a65-4a8c-8042-03eefd39e7d1/download/ds1426_20110612_voti_e21.json",
+        "modified": "2020-10-01T16:14:54.385703"
+      }
+    ]
+  },
+  "ds133-popolazione-residenti-famiglie-municipio": {
+    "title": "Famiglie residenti per municipio",
+    "name": "ds133-popolazione-residenti-famiglie-municipio",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:33:17.449938",
+    "url": "https://dati.comune.milano.it/dataset/ds133-popolazione-residenti-famiglie-municipio",
+    "resources": [
+      {
+        "name": "ds133_popolazione_residenti_famiglie_zona.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/6eaedaa7-0ddf-44fc-a33c-45f2ebe95d3f/resource/752ac9b1-196a-41cb-91a4-8f558261a04b/download/ds133_popolazione_residenti_famiglie_zona_2003_2021.csv",
+        "modified": "2022-10-18T12:14:17.925619"
+      },
+      {
+        "name": "ds133_popolazione_residenti_famiglie_zona.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/6eaedaa7-0ddf-44fc-a33c-45f2ebe95d3f/resource/fb84e80d-c065-40db-97fc-500e46b9380d/download/ds133_popolazione_residenti_famiglie_zona_2003_2021.json",
+        "modified": "2022-10-18T12:16:01.524696"
+      }
+    ]
+  },
+  "ds60_infogeo_piste_ciclabili_localizzazione_": {
+    "title": "Itinerari ciclabili",
+    "name": "ds60_infogeo_piste_ciclabili_localizzazione_",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-10-25T05:00:53.760792",
+    "url": "https://dati.comune.milano.it/dataset/ds60_infogeo_piste_ciclabili_localizzazione_",
+    "resources": [
+      {
+        "name": "ds60_bike_ciclabili.geojson",
+        "format": "GeoJSON",
+        "url": "https://dati.comune.milano.it/dataset/ceda0264-24f3-4869-9a2d-411906f0abab/resource/56515ac3-e260-4ebb-bfce-698347f07e1e/download/bike_ciclabili.geojson",
+        "modified": "2026-10-25T05:00:38.126770"
+      },
+      {
+        "name": "ds60_bike_ciclabili.zip",
+        "format": "SHP",
+        "url": "https://dati.comune.milano.it/dataset/ceda0264-24f3-4869-9a2d-411906f0abab/resource/3efb82fe-7ef8-4774-afda-4de869956fa0/download/bike_ciclabili_shp.zip",
+        "modified": "2026-10-25T05:00:42.506630"
+      },
+      {
+        "name": "ds60_bike_ciclabili.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/ceda0264-24f3-4869-9a2d-411906f0abab/resource/18b0480e-5e7d-4a7d-902f-30cc76ad4f9f/download/bike_ciclabili.csv",
+        "modified": "2026-10-25T05:00:46.988308"
+      }
+    ]
+  },
+  "ds139-popolazione-famiglie-tipologia-quartiere": {
+    "title": "Famiglie: tipologie per quartiere",
+    "name": "ds139-popolazione-famiglie-tipologia-quartiere",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:33:12.800233",
+    "url": "https://dati.comune.milano.it/dataset/ds139-popolazione-famiglie-tipologia-quartiere",
+    "resources": [
+      {
+        "name": "ds139_popolazione_famiglie_tipologia_quartiere_csv.zip",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/cf6253d4-923b-4f1f-a649-f6e65fc7a45f/resource/8a03701c-c22a-41e7-8238-9872a4f617e3/download/ds139_popolazione_famiglie_tipologia_quartiere_2007_2021.zip",
+        "modified": "2022-10-18T13:42:54.033522"
+      },
+      {
+        "name": "ds139_popolazione_famiglie_tipologia_quartiere_json.zip",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/cf6253d4-923b-4f1f-a649-f6e65fc7a45f/resource/cdf79370-eae3-403b-b762-5da180f47bfa/download/ds139_popolazione_famiglie_tipologia_quartiere_2007_2021.zip",
+        "modified": "2022-10-18T14:22:57.527631"
+      }
+    ]
+  },
+  "ds1864-ambiente-e-area-scolastica-scuole-statali-as-2020-2021": {
+    "title": "Ambiente e area scolastica - Scuole Statali. AS 2020/2021",
+    "name": "ds1864-ambiente-e-area-scolastica-scuole-statali-as-2020-2021",
+    "license": "Other (Attribution)",
+    "modified": "2026-05-08T10:08:50.557641",
+    "url": "https://dati.comune.milano.it/dataset/ds1864-ambiente-e-area-scolastica-scuole-statali-as-2020-2021",
+    "resources": [
+      {
+        "name": "DS1864_Ambiente_e_area_scolastica_as2020-2021.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/c8f38c6e-6de4-4ba8-9feb-16746796ec32/resource/9f6a3fb6-c3a3-423c-9087-72a57aa8f4a9/download/ds1864_ambiente_e_area_scolastica_as2020-2021.csv",
+        "modified": "2023-06-16T10:03:00.793389"
+      },
+      {
+        "name": "DS1864_Ambiente_e_area_scolastica_as2020-2021.json",
+        "format": "JSON",
+        "url": "https://dati.comune.milano.it/dataset/c8f38c6e-6de4-4ba8-9feb-16746796ec32/resource/da75fe65-fbb1-4ff8-94df-40c56c391ff2/download/ds1864_ambiente_e_area_scolastica_as2020-2021.json",
+        "modified": "2023-06-20T10:08:22.755713"
+      },
+      {
+        "name": "DS1864_Ambiente_e_area_scolastica_as2020-2021.geojson",
+        "format": "GeoJSON",
+        "url": "https://dati.comune.milano.it/dataset/c8f38c6e-6de4-4ba8-9feb-16746796ec32/resource/527d17bb-370c-4bdf-b099-fbe349fdbfa2/download/ds1864_ambiente_e_area_scolastica_as2020-2021.geojson",
+        "modified": "2023-06-20T10:03:18.324594"
+      }
+    ]
+  },
+  "ds959-varchi-areab": {
+    "title": "Varchi AreaB",
+    "name": "ds959-varchi-areab",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-05-08T10:09:27.884087",
+    "url": "https://dati.comune.milano.it/dataset/ds959-varchi-areab",
+    "resources": [
+      {
+        "name": "ds959_areab_varchi.geojson",
+        "format": "GeoJSON",
+        "url": "https://dati.comune.milano.it/dataset/cebfe28e-a50e-4b81-9d14-7b0d37170f0d/resource/c3439df3-673d-45e7-b151-c6d8d70ba0e4/download/areab_varchi.geojson",
+        "modified": "2023-11-07T10:05:06.526866"
+      },
+      {
+        "name": "ds959_areab_varchi.zip",
+        "format": "SHP",
+        "url": "https://dati.comune.milano.it/dataset/cebfe28e-a50e-4b81-9d14-7b0d37170f0d/resource/14a33ee9-ac82-456e-9019-ffa582d05ff4/download/areab_varchi_shp.zip",
+        "modified": "2023-11-07T10:05:10.516880"
+      },
+      {
+        "name": "ds959_areab_varchi.csv",
+        "format": "CSV",
+        "url": "https://dati.comune.milano.it/dataset/cebfe28e-a50e-4b81-9d14-7b0d37170f0d/resource/377b3a32-562b-4d66-9c51-4f1c3e6d87b6/download/areab_varchi.csv",
+        "modified": "2023-11-07T10:05:14.267680"
+      }
+    ]
+  }
+}
