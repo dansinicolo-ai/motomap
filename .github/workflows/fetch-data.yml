@@ -12,6 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Recupera la snapshot precedente (fallback se una fonte non risponde)
+        run: |
+          git fetch origin data-snapshots --depth=1 || true
+          git checkout FETCH_HEAD -- data/raw 2>/dev/null || true
+          git reset -q
       - run: node scripts/discover-sources.mjs
       - name: Commit snapshot to data-snapshots branch
         run: |

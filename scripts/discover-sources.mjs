@@ -50,21 +50,28 @@ for (const p of relevant) {
 
 // 2) OpenStreetMap via Overpass: rete stradale Milano centro (Area C + margine)
 const bbox = '45.4440,9.1580,45.4860,9.2230';
-const overpass = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const overpass = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const queries = {
   'osm-milano-centro-roads.json': `[out:json][timeout:180];(way["highway"](${bbox}););out body;>;out skel qt;`,
   'osm-milano-centro-turn-restrictions.json': `[out:json][timeout:180];(relation["type"="restriction"](${bbox}););out body;`,
   'osm-milano-zones.json': `[out:json][timeout:180];area["name"="Milano"]["admin_level"="8"]->.m;(relation["boundary"~"low_emission_zone|limited_traffic_zone"](area.m);way["boundary"~"low_emission_zone|limited_traffic_zone"](area.m););out body;>;out skel qt;`,
 };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 for (const [file, q] of Object.entries(queries)) {
   let ok = false;
-  for (const ep of overpass) {
-    try {
-      const t = await (await get(ep, { method: 'POST', body: new URLSearchParams({ data: q }) })).text();
-      await writeFile(`${OUT}/${file}`, t); ok = true; break;
-    } catch (e) { log.push(`ERR overpass ${file} @ ${ep}: ${e.message}`); }
+  for (let attempt = 0; attempt < 3 && !ok; attempt++) {
+    for (const ep of overpass) {
+      try {
+        const t = await (await get(ep, { method: 'POST', body: new URLSearchParams({ data: q }) })).text();
+        const j = JSON.parse(t); // Overpass a volte risponde 200 con una pagina di errore HTML
+        if (!Array.isArray(j.elements) || j.remark?.includes('error')) throw new Error('risposta Overpass non valida: ' + (j.remark ?? ''));
+        await writeFile(`${OUT}/${file}`, t); ok = true; break;
+      } catch (e) { log.push(`ERR overpass ${file} @ ${ep}: ${e.message}`); }
+    }
+    if (!ok) await sleep(20000 * (attempt + 1));
   }
-  if (!ok) log.push(`FAILED ${file}`);
+  // In caso di errore resta il file della snapshot precedente (non lo sovrascriviamo)
+  if (!ok) log.push(`FAILED ${file} (mantenuta la versione precedente se presente)`);
 }
 await writeFile(`${OUT}/FETCH_LOG.txt`, log.join('\n') + '\n');
 console.log(log.join('\n'));
