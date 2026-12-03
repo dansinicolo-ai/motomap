@@ -1,0 +1,89 @@
+{
+  "city": "Milano",
+  "version": "2026-12-03",
+  "note": "Regole redatte a mano per Area B e Area C (veicoli a due ruote). Orari Area B/C: lun-ven 7:30-19:30, festivi esclusi (fonti secondarie). Ogni regola ha fonti e livello di affidabilità; nessuna è dedotta.",
+  "rules": [
+    {
+      "id": "mi-areac-2t-euro01",
+      "zoneTypes": ["AREA_C"], "effect": "deny",
+      "vehicles": { "classes": ["moped", "motorcycle"], "propulsion": ["benzina", "ibrido"], "stroke": ["2T"], "euroMax": 1 },
+      "schedule": "Mo-Fr 07:30-19:30; PH off", "validFrom": null, "validTo": null,
+      "confidence": "secondary", "sourceIds": ["missionline-2026-08-25", "roadtrips-2026-11-06"],
+      "text": "vietata a moto e ciclomotori 2 tempi Euro 0 e 1 (lun-ven 7:30-19:30)"
+    },
+    {
+      "id": "mi-areac-diesel-euro01",
+      "zoneTypes": ["AREA_C"], "effect": "deny",
+      "vehicles": { "classes": ["moped", "motorcycle"], "propulsion": ["diesel"], "euroMax": 1 },
+      "schedule": "Mo-Fr 07:30-19:30; PH off", "validFrom": null, "validTo": null,
+      "confidence": "secondary", "sourceIds": ["missionline-2026-08-25", "roadtrips-2026-11-06"],
+      "text": "vietata a moto e ciclomotori diesel Euro 0 e 1 (lun-ven 7:30-19:30)"
+    },
+    {
+      "id": "mi-areab-2t-euro01",
+      "zoneTypes": ["AREA_B"], "effect": "deny",
+      "vehicles": { "classes": ["moped", "motorcycle"], "propulsion": ["benzina", "ibrido"], "stroke": ["2T"], "euroMax": 1 },
+      "schedule": "Mo-Fr 07:30-19:30; PH off", "validFrom": null, "validTo": null,
+      "confidence": "uncertain", "sourceIds": ["roadtrips-2026-11-06", "missionline-2026-08-25"],
+      "text": "possibile divieto per moto e ciclomotori 2 tempi Euro 0 e 1: Roadtrips lo indica anche per Area B, Missionline solo per Area C",
+      "note": "Fonti in disaccordo: da verificare sull'ordinanza Area B vigente"
+    },
+    {
+      "id": "mi-areab-diesel-euro01",
+      "zoneTypes": ["AREA_B"], "effect": "deny",
+      "vehicles": { "classes": ["moped", "motorcycle"], "propulsion": ["diesel"], "euroMax": 1 },
+      "schedule": "Mo-Fr 07:30-19:30; PH off", "validFrom": null, "validTo": null,
+      "confidence": "uncertain", "sourceIds": ["roadtrips-2026-11-06", "missionline-2026-08-25"],
+      "text": "possibile divieto per moto e ciclomotori diesel Euro 0 e 1: fonti in disaccordo sull'Area B"
+    },
+    {
+      "id": "mi-areabc-2027-2t",
+      "zoneTypes": ["AREA_B", "AREA_C"], "effect": "deny",
+      "vehicles": { "classes": ["moped", "motorcycle"], "propulsion": ["benzina", "ibrido"], "stroke": ["2T"], "euroMin": 2, "euroMax": 3 },
+      "schedule": "Mo-Fr 07:30-19:30; PH off", "validFrom": "2027-10-01", "validTo": null,
+      "confidence": "verified", "sourceIds": ["mi-dd-1856-2026", "affaritaliani-2026-07-24", "roadtrips-2026-11-06"],
+      "text": "dal 1/10/2027 vietata a moto e ciclomotori 2 tempi Euro 2 e 3 (DGC n. 140 del 12/02/2026)",
+      "note": "Data verificata sull'atto del Comune; gli orari vengono da fonti secondarie"
+    },
+    {
+      "id": "mi-areabc-2027-diesel",
+      "zoneTypes": ["AREA_B", "AREA_C"], "effect": "deny",
+      "vehicles": { "classes": ["moped", "motorcycle"], "propulsion": ["diesel"], "euroMin": 2, "euroMax": 3 },
+      "schedule": "Mo-Fr 07:30-19:30; PH off", "validFrom": "2027-10-01", "validTo": null,
+      "confidence": "verified", "sourceIds": ["mi-dd-1856-2026", "roadtrips-2026-11-06"],
+      "text": "dal 1/10/2027 vietata a moto e ciclomotori diesel Euro 2 e 3 (DGC n. 140 del 12/02/2026)"
+    },
+    {
+      "id": "mi-areabc-2027-4t",
+      "zoneTypes": ["AREA_B", "AREA_C"], "effect": "deny",
+      "vehicles": { "classes": ["moped", "motorcycle"], "propulsion": ["benzina", "ibrido"], "stroke": ["4T"], "euroMax": 2 },
+      "schedule": "Mo-Fr 07:30-19:30; PH off", "validFrom": "2027-10-01", "validTo": null,
+      "confidence": "verified", "sourceIds": ["mi-dd-1856-2026", "affaritaliani-2026-07-24", "roadtrips-2026-11-06"],
+      "text": "dal 1/10/2027 vietata a moto e ciclomotori 4 tempi benzina Euro 0, 1 e 2 (DGC n. 140 del 12/02/2026)"
+    },
+    {
+      "id": "mi-areabc-2028-4t-euro3",
+      "zoneTypes": ["AREA_B", "AREA_C"], "effect": "deny",
+      "vehicles": { "classes": ["moped", "motorcycle"], "propulsion": ["benzina", "ibrido"], "stroke": ["4T"], "euroMin": 3, "euroMax": 3 },
+      "schedule": "Mo-Fr 07:30-19:30; PH off", "validFrom": "2028-10-01", "validTo": null,
+      "confidence": "secondary", "sourceIds": ["roadtrips-2026-11-06", "missionline-2026-08-25"],
+      "text": "dal 1/10/2028 vietata a moto e ciclomotori 4 tempi benzina Euro 3"
+    },
+    {
+      "id": "mi-areabc-2030",
+      "zoneTypes": ["AREA_B", "AREA_C"], "effect": "deny",
+      "vehicles": { "classes": ["moped", "motorcycle"], "propulsion": ["benzina", "ibrido"], "stroke": ["2T"], "euroMin": 4, "euroMax": 4 },
+      "schedule": "Mo-Fr 07:30-19:30; PH off", "validFrom": "2030-10-01", "validTo": null,
+      "confidence": "secondary", "sourceIds": ["roadtrips-2026-11-06", "missionline-2026-08-25"],
+      "text": "dal 1/10/2030 vietata a moto e ciclomotori 2 tempi Euro 4"
+    },
+    {
+      "id": "mi-areabc-2030-diesel",
+      "zoneTypes": ["AREA_B", "AREA_C"], "effect": "deny",
+      "vehicles": { "classes": ["moped", "motorcycle"], "propulsion": ["diesel"], "euroMin": 4, "euroMax": 5 },
+      "schedule": "Mo-Fr 07:30-19:30; PH off", "validFrom": "2030-10-01", "validTo": null,
+      "confidence": "secondary", "sourceIds": ["roadtrips-2026-11-06", "missionline-2026-08-25"],
+      "text": "dal 1/10/2030 vietata a moto e ciclomotori diesel Euro 4 e 5"
+    }
+  ]
+}
