@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Motomap">
+  <defs>
+    <filter id="sk1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    <filter id="sk2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <clipPath id="sun"><circle cx="256" cy="236" r="168"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#090A0C"/>
+  <!-- disco rosso: identità -->
+  <circle cx="256" cy="236" r="168" fill="#5C1018"/>
+  <g filter="url(#sk1)" fill="none" stroke="#C51F32" stroke-width="5" stroke-linecap="round"><circle cx="256" cy="236" r="168"/></g>
+  <!-- tratteggio a matita dentro il disco -->
+  <g clip-path="url(#sun)" stroke="#8E1725" stroke-width="3" stroke-linecap="round" filter="url(#sk2)" opacity=".8">
+    <path d="M90 160 L250 70 M90 200 L300 80 M95 235 L340 95 M100 270 L370 115 M110 300 L395 140 M130 325 L410 170 M160 345 L420 205"/>
+  </g>
+  <!-- skyline di Milano: Pirelli, Duomo, Velasca, torre UniCredit -->
+  <g filter="url(#sk1)" fill="#090A0C" stroke="#A4AAB0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M108 330 L108 150 L132 146 L134 330"/>
+    <path d="M150 330 L150 230 L172 230 L172 330"/>
+    <path d="M200 330 L200 252 L212 236 L224 252 L224 220 L234 200 L244 220 L244 236 L256 168 L268 236 L268 220 L278 200 L288 220 L288 252 L300 236 L312 252 L312 330"/>
+    <path d="M404 330 L404 222 L396 222 L396 176 L442 176 L442 222 L434 222 L434 330"/>
+    <path d="M456 330 L456 214 L468 202 L468 330 M462 208 L462 150"/>
+  </g>
+  <g filter="url(#sk2)" fill="none" stroke="#A4AAB0" stroke-width="2.5" stroke-linecap="round" opacity=".7">
+    <path d="M113 170 L128 168 M113 200 L128 198 M113 230 L129 229 M113 260 L129 259 M113 290 L130 289"/>
+    <path d="M401 186 L437 186 M401 198 L437 198 M401 210 L437 210"/>
+    <path d="M256 160 L256 150"/>
+  </g>
+  <!-- scooter -->
+  <g filter="url(#sk1)" stroke="#F2F3F4" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="168" cy="372" r="40" fill="#090A0C"/>
+    <circle cx="352" cy="372" r="40" fill="#090A0C"/>
+    <path fill="#141619" d="M112 352 C104 320 122 292 158 286 L262 280 C276 280 282 292 284 308 L290 344 L322 344 C324 300 330 254 340 212 L356 206 C352 250 350 300 366 330 C384 334 400 346 404 360 L326 360 L300 366 L210 366 C196 340 150 338 132 362 Z"/>
+    <path fill="#C51F32" d="M150 286 C160 268 196 262 266 268 C274 270 274 280 262 280 L158 286 Z"/>
+    <path fill="none" d="M340 210 L346 186 M322 184 L376 176"/>
+    <path fill="#F2F3F4" d="M372 192 L388 188 L388 204 L372 206 Z"/>
+    <path fill="none" d="M310 332 C318 318 336 312 352 314"/>
+  </g>
+  <g filter="url(#sk2)" fill="none" stroke="#F2F3F4" stroke-width="3.5" stroke-linecap="round" opacity=".75">
+    <circle cx="168" cy="372" r="14"/><circle cx="352" cy="372" r="14"/>
+    <path d="M118 350 C112 324 128 298 160 292 M290 350 L322 350"/>
+  </g>
+  <!-- strada -->
+  <g filter="url(#sk2)" stroke="#6B737B" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M72 418 L440 418"/><path d="M110 438 L150 438 M200 438 L240 438 M290 438 L330 438 M380 438 L410 438" stroke-width="3" opacity=".7"/>
+  </g>
+</svg>
