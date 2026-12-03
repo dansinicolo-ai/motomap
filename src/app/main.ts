@@ -512,7 +512,7 @@ function openProfile(first = false, asNew = false) {
   // scelta del modello dal catalogo
   const setSeg = (n: string, v: string) => card.querySelectorAll<HTMLButtonElement>(`.seg[data-name="${n}"] button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
   const renderPicked = () => {
-    $('model-picked').innerHTML = model ? `<div class="vrow selected">${thumbHtml(base(), model.img)}<span><b>${esc(model.name)}</b><small>${esc(model.brand ?? '')}</small></span><button class="iconbtn" id="mclear" aria-label="Togli modello">✕</button></div>` : '';
+    $('model-picked').innerHTML = model ? `<div class="vrow selected">${thumbHtml(base(), model.img)}<span><b>${esc(model.name)}</b><small>${esc(model.brand ?? '')}</small>${model.credit ? `<small class="credit">Foto: <a href="${esc(model.credit.url)}" target="_blank" rel="noopener noreferrer">${esc(model.credit.author)}</a>, ${esc(model.credit.license)} · dati Wikidata</small>` : ''}</span><button class="iconbtn" id="mclear" aria-label="Togli modello">✕</button></div>` : '';
     document.getElementById('mclear')?.addEventListener('click', () => { model = undefined; renderPicked(); });
   };
   renderPicked();
@@ -527,7 +527,7 @@ function openProfile(first = false, asNew = false) {
       : '<li class="muted">Nessun modello trovato. Puoi compilare i campi a mano.</li>';
     mr.querySelectorAll<HTMLElement>('li[data-i]').forEach(li => li.onclick = () => {
       const m = found[Number(li.dataset.i)];
-      model = { id: m.id, name: m.name, brand: m.brand, img: m.img };
+      model = { id: m.id, name: m.name, brand: m.brand, img: m.img, credit: m.credit };
       setSeg('kind', m.kind);
       if (m.cc) ($('cc') as HTMLInputElement).value = String(m.cc);
       if (m.kind === 'ciclomotore') setSeg('homologation', 'L1e');

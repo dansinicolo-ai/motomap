@@ -203,3 +203,4 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .mresults li.muted { padding: 12px; cursor: default; }
 .model-picked:empty { display: none; }
 .model-picked { margin-bottom: 4px; }
+.credit { font-size: 11px !important; } .credit a { color: var(--text-2); }
