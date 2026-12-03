@@ -15,9 +15,14 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .caps { font-size: var(--fs-caption); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-2); font-weight: 600; }
 
 /* ---------- Apertura (unico momento "spettacolare": dura ~1,5 s e poi si spegne) ---------- */
-.intro { position: absolute; inset: 0; z-index: 40; background: var(--bg); color: var(--text); overflow: hidden; clip-path: inset(0 0 0 0); transition: clip-path .85s var(--ease-in); }
-.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease .1s; }
-.intro.in canvas { opacity: 1; }
+.intro { position: absolute; inset: 0; z-index: 40; background: var(--bg); color: var(--text); overflow: hidden; transition: opacity .45s ease; touch-action: none; }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s ease; }
+.intro.scene canvas { opacity: 1; }
+.intro-ui { background: linear-gradient(to top, rgba(9,10,12,.92) 0%, rgba(9,10,12,.55) 32%, transparent 55%); transition: opacity .6s ease; }
+.intro.late .intro-ui { opacity: 0; }
+.intro-skip { position: absolute; right: max(22px, env(safe-area-inset-right)); bottom: calc(40px + env(safe-area-inset-bottom)); font-size: var(--fs-caption); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-2); opacity: 0; transition: opacity .6s ease 1.2s; }
+.intro.scene .intro-skip { opacity: 1; }
+.intro.late .intro-skip, .intro.short .intro-skip { opacity: 0; transition-delay: 0s; }
 .intro-ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: max(24px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); pointer-events: none; }
 .intro-kicker { position: absolute; top: max(22px, env(safe-area-inset-top)); left: max(22px, env(safe-area-inset-left)); right: max(22px, env(safe-area-inset-right)); margin: 0; display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-caption); letter-spacing: .18em; text-transform: uppercase; color: var(--text-2); opacity: 0; transition: opacity .9s ease .5s; }
 .intro-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(52px, 18vw, 176px); line-height: .88; letter-spacing: -.045em; margin: 0; display: flex; flex-wrap: wrap; column-gap: .1em; }
@@ -31,8 +36,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .intro.in .intro-sub, .intro.in .intro-kicker { opacity: 1; transform: none; }
 .intro-bar { height: 2px; background: var(--border); overflow: hidden; }
 .intro-bar i { display: block; height: 100%; background: var(--brand); transform-origin: left; transform: scaleX(.04); transition: transform 6s cubic-bezier(.1,.6,.2,1); }
-.intro.out { clip-path: inset(0 0 100% 0); }
-.intro.out .intro-title i { transform: translateY(-110%); transition: transform .55s var(--ease-in); }
+.intro.out { opacity: 0; pointer-events: none; }
 .intro.error .intro-bar i { background: var(--warning); }
 
 /* ---------- Barra superiore ---------- */

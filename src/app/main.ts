@@ -130,9 +130,10 @@ function revealRoute(coords: LatLon[] | null) {
   revealRaf = requestAnimationFrame(step);
 }
 
+const START_VIEW = { center: [9.19, 45.4655] as [number, number], zoom: 13.6 }; // anche l'apertura 3D atterra qui
 function initMap() {
   const [a, b, c, d] = data.meta.bbox;
-  map = new maplibregl.Map({ container: 'map', style: mapStyle(settings.detailedMap), center: [9.19, 45.4655], zoom: 13.6, attributionControl: { compact: true }, maxBounds: [[b - 0.02, a - 0.015], [d + 0.02, c + 0.015]], pitchWithRotate: false, dragRotate: false, fadeDuration: 0 });
+  map = new maplibregl.Map({ container: 'map', style: mapStyle(settings.detailedMap), center: START_VIEW.center, zoom: START_VIEW.zoom, attributionControl: { compact: true }, maxBounds: [[b - 0.02, a - 0.015], [d + 0.02, c + 0.015]], pitchWithRotate: false, dragRotate: false, fadeDuration: 0 });
   map.on('load', () => { addLayers(); refreshZones(); });
   map.on('click', e => {
     if (nav) return;
@@ -512,12 +513,13 @@ function renderChip() { $('vehicle-chip').textContent = profile ? describeVehicl
 /* ---------------- Avvio ---------------- */
 async function main() {
   applyTheme();
-  const intro = startIntro($('loading'));
+  const base = new URL(import.meta.env.BASE_URL, location.href).href;
+  const intro = startIntro($('loading'), base, { center: [START_VIEW.center[1], START_VIEW.center[0]], zoom: START_VIEW.zoom });
   introRef = intro;
   intro.setProgress(0.85);
-  data = await call<InitData>({ type: 'init', base: new URL(import.meta.env.BASE_URL, location.href).href });
+  data = await call<InitData>({ type: 'init', base });
   initMap();
-  await intro.done();
+  await intro.done(new Promise(r => map.once('idle', r)));
   renderChip();
   if (!profile || !settings.disclaimerAccepted) openProfile(true);
   const q = $('q') as HTMLInputElement;
