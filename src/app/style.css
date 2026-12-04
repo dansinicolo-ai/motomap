@@ -156,7 +156,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .field { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
 .field label { font-size: var(--fs-small); color: var(--text-2); }
 .check { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
-.check input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--brand); }
+.check input { width: 22px; height: 22px; flex: 0 0 22px; margin-top: 1px; accent-color: var(--brand); }
 .permits { max-height: 220px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; padding: 0 12px; background: var(--bg); }
 .toast { position: absolute; left: 50%; transform: translateX(-50%); top: calc(max(12px, env(safe-area-inset-top)) + 120px); z-index: 30; background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--brand); padding: 12px 16px; border-radius: var(--r-md); box-shadow: var(--elev-2); max-width: 90vw; font-size: 15px; animation: toast .4s var(--ease) both; }
 

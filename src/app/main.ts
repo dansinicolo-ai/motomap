@@ -790,7 +790,7 @@ function profileGate(): Promise<void> {
   const lastMeta = list.find(m => m.id === last);
   if (lastMeta && !lastMeta.lock) return profiles.open(lastMeta.id);
   if (list.length === 1 && !list[0].lock) return profiles.open(list[0].id);
-  return new Promise(resolve => {
+  return new Promise<void>(resolve => {
     const show = (unlock?: string) => {
       const metas = profiles.list();
       const m = unlock ? metas.find(x => x.id === unlock) : undefined;

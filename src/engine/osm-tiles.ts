@@ -93,11 +93,18 @@ export function parseOverpass(key: string, json: unknown, now = new Date()): Til
   const ways: TileData['ways'] = [];
   const restrictions: TileData['restrictions'] = [];
   const zones: Zone[] = [];
+  // Le way che fanno da confine a una relazione-zona spesso ripetono il tag boundary senza le regole: si tiene solo la relazione.
+  const memberOfZone = new Set<number>();
+  for (const e of j.elements as OvElement[]) {
+    if (e?.type === 'relation' && /^(limited_traffic_zone|low_emission_zone)$/.test(e.tags?.boundary ?? '') && Array.isArray(e.members))
+      for (const m of e.members) if (m.type === 'way' && num(m.ref)) memberOfZone.add(m.ref);
+  }
   for (const e of j.elements as OvElement[]) {
     if (!e || typeof e !== 'object' || !num(e.id)) continue;
     if (e.type === 'node' && num(e.lat) && num(e.lon) && Math.abs(e.lat) <= 90 && Math.abs(e.lon) <= 180) { nodes[e.id] = [r6(e.lat), r6(e.lon)]; continue; }
     const boundary = e.tags?.boundary;
     if ((boundary === 'limited_traffic_zone' || boundary === 'low_emission_zone') && (e.type === 'way' || e.type === 'relation')) {
+      if (e.type === 'way' && memberOfZone.has(e.id)) continue;
       const geometry = e.type === 'way' ? ringsFromWays([e.geometry ?? []]) : ringsFromWays((e.members ?? []).filter(m => m.type === 'way' && m.role !== 'inner').map(m => m.geometry ?? []));
       if (!geometry.length) continue;
       const tags = cleanTags(e.tags, ZONE_TAG);

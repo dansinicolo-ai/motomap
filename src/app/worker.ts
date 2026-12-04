@@ -135,13 +135,16 @@ async function ensurePack(p: PackDef): Promise<{ region: Region; payload: Region
 }
 
 /* ---------------- Scaricamento delle celle ---------------- */
+// Server pubblici Overpass: in ordine casuale per distribuire il carico; se uno è saturo si passa all'altro.
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const MAX_BYTES = 120e6;
 const TTL_DAYS = 30;
 
 async function fetchTile(key: string): Promise<TileData> {
   let last: unknown;
-  for (const url of ENDPOINTS) {
+  const order = Math.random() < 0.5 ? ENDPOINTS : [...ENDPOINTS].reverse();
+  for (const url of [...order, ...order]) { // due giri: il secondo dopo una pausa
+    if (last) await new Promise(r => setTimeout(r, 1500));
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 120_000);
     try {
@@ -155,6 +158,8 @@ async function fetchTile(key: string): Promise<TileData> {
       if (len > MAX_BYTES) throw new Error('risposta troppo grande');
       const txt = await r.text();
       if (txt.length > MAX_BYTES) throw new Error('risposta troppo grande');
+      // Overpass risponde con una pagina XML/HTML quando è sovraccarico o la query scade
+      if (!txt.startsWith('{')) throw new Error(/rate_limited|Too Many/i.test(txt) ? 'troppe richieste, riprova tra un minuto' : 'server occupato');
       return parseOverpass(key, JSON.parse(txt));
     } catch (e) { last = e; } finally { clearTimeout(timer); }
   }
@@ -171,17 +176,22 @@ async function getTiles(keys: string[], allowNetwork: boolean, onProgress: (done
   }
   if (missing.length && !allowNetwork) return { missing: missing.length };
   const todo = allowNetwork ? [...missing, ...stale] : [];
-  let done = 0;
+  let done = 0, next = 0;
   onProgress(0, todo.length);
-  for (const k of todo) {
-    try {
-      const t = await fetchTile(k);
-      memTiles.set(k, t); await tileCache.put(t);
-      const i = out.findIndex(x => x.key === k);
-      if (i >= 0) out[i] = t; else out.push(t);
-    } catch (e) { if (!stale.includes(k)) throw e; /* cella vecchia ma utilizzabile */ }
-    onProgress(++done, todo.length);
-  }
+  // due download in parallelo: è il limite di connessioni per IP dei server Overpass pubblici
+  const run = async () => {
+    while (next < todo.length) {
+      const k = todo[next++];
+      try {
+        const t = await fetchTile(k);
+        memTiles.set(k, t); await tileCache.put(t);
+        const i = out.findIndex(x => x.key === k);
+        if (i >= 0) out[i] = t; else out.push(t);
+      } catch (e) { if (!stale.includes(k)) throw e; /* cella vecchia ma utilizzabile */ }
+      onProgress(++done, todo.length);
+    }
+  };
+  await Promise.all([run(), run()]);
   return { tiles: out };
 }
 
