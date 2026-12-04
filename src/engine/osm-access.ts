@@ -2,6 +2,7 @@
 // I tag OSM sono dati della community: le ragioni prodotte qui hanno affidabilità "secondary".
 import { evalCondition, splitConditional } from './opening-hours';
 import type { Decision, LegalClass, Reason, Status } from './types';
+import { area } from './area';
 
 export type Tags = Record<string, string>;
 export type Dir = 'fwd' | 'bwd';
@@ -39,7 +40,9 @@ export function osmAccess(tags: Tags, cls: LegalClass, dir: Dir, when: Date): De
   let because = '';
   if (NON_MOTOR_HIGHWAYS.has(hw)) { status = 'deny'; because = `${HW_LABEL[hw] ?? hw} (highway=${hw})`; }
   if (cls === 'moped' && (hw === 'motorway' || hw === 'motorway_link' || tags.motorroad === 'yes')) {
-    status = 'deny'; because = 'autostrada o strada extraurbana principale: vietata ai ciclomotori (art. 175 CdS)';
+    status = 'deny';
+    because = area().country === 'IT' ? 'autostrada o strada extraurbana principale: vietata ai ciclomotori (art. 175 CdS)'
+      : 'autostrada o superstrada: esclusa per i ciclomotori per prudenza (vietata nella quasi totalità dei paesi; regole locali non verificate)';
   }
 
   let decidedBy = '';

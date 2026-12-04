@@ -2,6 +2,7 @@
 // Regola d'oro: un tratto vietato al veicolo all'ora in cui ci si arriva NON entra nella ricerca.
 // I tratti incerti costano molto (si evitano quando esiste un'alternativa) e vengono sempre segnalati;
 // la modalità "alternativo" li esclude del tutto, insieme ai tratti consentiti solo per deroga.
+import { area } from './area';
 import { edgeBearing, edgeFrom, edgeTo, nearestNode, type Graph } from './graph';
 import { haversine, turnAngle } from './geo';
 import { osmAccess } from './osm-access';
@@ -116,13 +117,17 @@ export class EdgeEvaluator {
 
 function speedMs(tags: Record<string, string>, v: VehicleProfile): number {
   let kmh = SPEED[tags.highway] ?? 15;
-  const ms = Number.parseFloat(tags.maxspeed ?? '');
+  const raw = tags.maxspeed ?? '';
+  // In OSM un numero senza unità è in km/h; "30 mph" va convertito (Regno Unito, Stati Uniti, …)
+  const ms = Number.parseFloat(raw) * (/mph/.test(raw) ? 1.609 : 1);
   if (Number.isFinite(ms)) kmh = Math.min(kmh, ms * 0.85);
   kmh = Math.min(kmh, maxSpeedKmh(v));
   return kmh / 3.6;
 }
 
-function turnTime(angle: number): number {
+function turnTime(angle0: number): number {
+  // con la circolazione a sinistra è la svolta a destra ad attraversare il flusso opposto
+  const angle = area().leftHand ? -angle0 : angle0;
   const a = Math.abs(angle);
   if (a < 30) return 0;
   if (angle > 0) return a > 135 ? 12 : 5; // destra
