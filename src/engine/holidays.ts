@@ -14,6 +14,11 @@ function easterSunday(y: number): Date {
 
 const fixed = ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'];
 
+/** Calendari festivi che sappiamo calcolare. Per gli altri paesi i festivi sono "non noti". */
+export function supportsCalendar(calendar: string | null): calendar is string {
+  return calendar === 'IT' || calendar === 'IT-MI';
+}
+
 export function isHoliday(ymd: string, calendar = 'IT-MI'): boolean {
   const [y, m, d] = ymd.split('-').map(Number);
   const md = ymd.slice(5);

@@ -1,0 +1,10 @@
+# Aggiornamenti di sicurezza automatici delle dipendenze (npm e GitHub Actions).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

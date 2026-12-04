@@ -16,3 +16,5 @@ jobs:
       - run: npx tsc -p .
       - run: npx vitest run
       - run: npx vite build
+      # Sicurezza: blocca dipendenze con vulnerabilità note gravi incluse nell'app pubblicata
+      - run: npm audit --omit=dev --audit-level=high

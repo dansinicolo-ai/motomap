@@ -1,7 +1,8 @@
 // Interprete di un sottoinsieme della sintassi OSM opening_hours, usato sia per i tag
 // :conditional di OpenStreetMap sia per gli orari delle nostre regole.
 // Tutto ciò che non riconosciamo restituisce 'unknown': il chiamante lo tratta come incerto.
-import { isHoliday } from './holidays';
+import { isHoliday, supportsCalendar } from './holidays';
+import { area } from './area';
 import { localTime, previousDay, type LocalTime } from './time';
 
 export type Tri = true | false | 'unknown';
@@ -9,7 +10,7 @@ export type Tri = true | false | 'unknown';
 const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-interface Rule { months: number[] | null; days: number[] | null; ph: boolean; off: boolean; ranges: [number, number][] }
+export interface Rule { months: number[] | null; days: number[] | null; ph: boolean; off: boolean; ranges: [number, number][] }
 
 function expandRange<T>(list: T[], a: number, b: number): number[] {
   const out: number[] = [];
@@ -75,7 +76,12 @@ function applies(r: Rule, t: LocalTime, cal: string): boolean {
 }
 
 /** La fascia oraria è attiva nell'istante d? */
-export function isActive(rules: Rule[], d: Date, cal = 'IT-MI'): boolean {
+/** Le regole citano i festivi (PH) ma non conosciamo il calendario dell'area: l'esito non è affidabile. */
+export function needsUnknownHolidays(rules: Rule[], cal: string | null = area().calendar): boolean {
+  return !supportsCalendar(cal) && rules.some(r => r.ph);
+}
+
+export function isActive(rules: Rule[], d: Date, cal: string = area().calendar ?? 'none'): boolean {
   const today = localTime(d), yest = localTime(previousDay(d));
   // Regola valida oggi: vince l'ultima che si applica al giorno (semantica OSM).
   let todayRule: Rule | null = null, yestRule: Rule | null = null;
@@ -92,9 +98,10 @@ export function isActive(rules: Rule[], d: Date, cal = 'IT-MI'): boolean {
   return false;
 }
 
-export function evalOpeningHours(expr: string, d: Date, cal = 'IT-MI'): Tri {
+export function evalOpeningHours(expr: string, d: Date, cal: string | null = area().calendar): Tri {
   const rules = parseOpeningHours(expr);
-  return rules ? isActive(rules, d, cal) : 'unknown';
+  if (!rules || needsUnknownHolidays(rules, cal)) return 'unknown';
+  return isActive(rules, d, cal ?? 'none');
 }
 
 /** Divide "no @ (Mo-Fr 07:30-19:30); yes @ (…)" rispettando parentesi e virgolette. */

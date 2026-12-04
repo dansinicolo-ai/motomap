@@ -2,6 +2,7 @@
 // Regola d'oro: un tratto vietato al veicolo all'ora in cui ci si arriva NON entra nella ricerca.
 // I tratti incerti costano molto (si evitano quando esiste un'alternativa) e vengono sempre segnalati;
 // la modalità "alternativo" li esclude del tutto, insieme ai tratti consentiti solo per deroga.
+import { area } from './area';
 import { edgeBearing, edgeFrom, edgeTo, nearestNode, type Graph } from './graph';
 import { haversine, turnAngle } from './geo';
 import { osmAccess } from './osm-access';
@@ -116,13 +117,17 @@ export class EdgeEvaluator {
 
 function speedMs(tags: Record<string, string>, v: VehicleProfile): number {
   let kmh = SPEED[tags.highway] ?? 15;
-  const ms = Number.parseFloat(tags.maxspeed ?? '');
+  const raw = tags.maxspeed ?? '';
+  // In OSM un numero senza unità è in km/h; "30 mph" va convertito (Regno Unito, Stati Uniti, …)
+  const ms = Number.parseFloat(raw) * (/mph/.test(raw) ? 1.609 : 1);
   if (Number.isFinite(ms)) kmh = Math.min(kmh, ms * 0.85);
   kmh = Math.min(kmh, maxSpeedKmh(v));
   return kmh / 3.6;
 }
 
-function turnTime(angle: number): number {
+function turnTime(angle0: number): number {
+  // con la circolazione a sinistra è la svolta a destra ad attraversare il flusso opposto
+  const angle = area().leftHand ? -angle0 : angle0;
   const a = Math.abs(angle);
   if (a < 30) return 0;
   if (angle > 0) return a > 135 ? 12 : 5; // destra
@@ -294,6 +299,25 @@ function buildRoute(g: Graph, ev: EdgeEvaluator, req: RouteRequest, res: SearchR
   };
 }
 
+/** Nodo più vicino a `to` tra quelli raggiungibili da `start` con archi consentiti (visita in ampiezza, max 200.000 nodi). */
+function nearestReachable(g: Graph, ev: EdgeEvaluator, start: number, to: LatLon, d: Date, mode: Mode): { node: number; dist: number } | null {
+  const seen = new Uint8Array(g.coords.length);
+  const q = [start]; seen[start] = 1;
+  let best = -1, bd = Infinity;
+  for (let i = 0; i < q.length && i < 200_000; i++) {
+    const n = q[i];
+    const dd = haversine(g.coords[n], to);
+    if (dd < bd) { bd = dd; best = n; }
+    for (const e of g.out[n]) {
+      const st = ev.decide(e, d).status;
+      if (st === 'deny' || (mode === 'alternative' && st === 'uncertain')) continue;
+      const m = edgeTo(g, e);
+      if (!seen[m]) { seen[m] = 1; q.push(m); }
+    }
+  }
+  return best < 0 ? null : { node: best, dist: bd };
+}
+
 export function route(g: Graph, req: RouteRequest, opts: RouterOptions): Route | NoRoute {
   const ev = new EdgeEvaluator(g, req.vehicle, opts.curated);
   const d0 = req.departAt;
@@ -302,12 +326,12 @@ export function route(g: Graph, req: RouteRequest, opts: RouterOptions): Route |
   // Aggancio: confrontiamo il punto percorribile più vicino con e senza le regole delle zone.
   // Se le zone costringono ad agganciarsi lontano, partenza o arrivo sono in una zona vietata.
   // Zone con regole a tempo (Area B/C, ZTL con orari): ignorandole capiamo se il blocco è solo orario.
-  const timed = (zi: number) => { const z = g.zones[zi]; return z.type === 'AREA_B' || z.type === 'AREA_C' || readHours(z.note).status === 'parsed'; };
+  const timed = (zi: number) => { const z = g.zones[zi]; return z.type === 'AREA_B' || z.type === 'AREA_C' || (z.sourceId === 'osm' ? Object.keys(z.tags ?? {}).some(k => k.endsWith(':conditional')) : readHours(z.note).status === 'parsed'); };
   const relaxed = new EdgeEvaluator(g, req.vehicle, opts.curated, timed);
   const rOut = (n: number) => g.out[n].some(e => relaxed.decide(e, d0).status !== 'deny');
   const rIn = (n: number) => g.out[n].some(e => relaxed.decide(e ^ 1, d0).status !== 'deny');
   const s0 = nearestNode(g, req.from, rOut), t0 = nearestNode(g, req.to, rIn);
-  if (!s0 || !t0) return { ok: false, mode: req.mode, message: 'Partenza o arrivo fuori dall\'area coperta (Milano centro).', blocking: [] };
+  if (!s0 || !t0) return { ok: false, mode: req.mode, message: 'Partenza o arrivo fuori dall\'area caricata.', blocking: [] };
   const s = nearestNode(g, req.from, okOut);
   const t = nearestNode(g, req.to, okIn);
   const SNAP_TOLERANCE = 60;
@@ -331,6 +355,15 @@ export function route(g: Graph, req: RouteRequest, opts: RouterOptions): Route |
       const d = new Date(q0 + k * 15 * 60e3);
       const evk = new EdgeEvaluator(g, req.vehicle, opts.curated);
       if (zonesOnPath.every(zi => evk.zone(zi, d).status !== 'deny' && !evk.zone(zi, d).reasons.some(r => r.status === 'uncertain' && r.assumptions?.some(a => a.includes('minuti'))))) { allowedFrom = d.toISOString(); break; }
+    }
+  }
+  // Arrivo dentro un'area chiusa ai veicoli segnata strada per strada (centri storici, vie con "solo autorizzati"),
+  // senza una zona a orario che lo spieghi: ci fermiamo al punto raggiungibile più vicino (entro 1,5 km), il resto a piedi.
+  if (!blocking.size && s) {
+    const near = nearestReachable(g, ev, s.node, req.to, d0, req.mode);
+    if (near && near.dist <= 1500) {
+      const r3 = near.node === s.node ? null : search(g, ev, req, s.node, near.node, req.mode);
+      if (r3) return buildRoute(g, ev, req, r3, { originMeters: s.dist, destinationMeters: near.dist });
     }
   }
   const msg = blocking.size

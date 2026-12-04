@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#090A0C" />
+  <title>Motomap · Informativa privacy</title>
+  <style>
+    :root { --bg: #090A0C; --surface: #141619; --border: #30363C; --text: #F2F3F4; --text-2: #A4AAB0; --brand: #C51F32; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.02em; }
+    h1 em { font-style: normal; color: var(--brand); }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-2); margin: 36px 0 10px; display: flex; gap: 10px; align-items: center; }
+    h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    p, li { color: var(--text); } .muted { color: var(--text-2); }
+    a { color: var(--text); text-underline-offset: 3px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: 10px; padding: 14px 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-2); font-weight: 600; font-size: 13px; }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Moto<em>map</em> · Informativa privacy</h1>
+  <p class="muted">Ultimo aggiornamento: 4 dicembre 2026 · ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR)</p>
+
+  <div class="box"><b>In breve.</b> Motomap non ha server propri, non ha account online, non usa cookie, pubblicità o strumenti di analisi. Profili, veicoli, percorsi e posizione restano sul tuo dispositivo. Alcune funzioni usano servizi esterni: sono spente finché non le attivi tu, e qui sotto trovi cosa ricevono.</div>
+
+  <h2>Chi è il titolare</h2>
+  <p>Motomap è un progetto indipendente pubblicato su GitHub. Per qualsiasi richiesta sulla privacy puoi scrivere aprendo una segnalazione nel <a href="https://github.com/dansinicolo-ai/motomap/issues" rel="noopener noreferrer" target="_blank">repository del progetto</a> (non inserire dati personali nel testo: ti ricontatteremo noi).</p>
+
+  <h2>Dati che restano sul tuo dispositivo</h2>
+  <div class="scroll"><table>
+    <tr><th>Dato</th><th>Perché</th><th>Dove e per quanto</th></tr>
+    <tr><td>Profili (nome che scegli) e PIN</td><td>Separare i dati di più persone sullo stesso telefono</td><td>Memoria del browser, finché non elimini il profilo. Il PIN non viene mai salvato: serve solo a ricavare la chiave di cifratura.</td></tr>
+    <tr><td>Veicoli del garage (tipo, cilindrata, classe Euro, autorizzazioni ZTL dichiarate, targa facoltativa)</td><td>Calcolare percorsi consentiti a quel veicolo</td><td>Memoria del browser. La targa non viene usata per i percorsi.</td></tr>
+    <tr><td>Percorsi salvati, preferiti, ultime destinazioni</td><td>Ritrovarli in fretta</td><td>Memoria del browser. Le ultime destinazioni si spengono in Impostazioni; massimo 15.</td></tr>
+    <tr><td>Ultima zona della mappa</td><td>Riaprire la mappa dove l'avevi lasciata</td><td>Memoria del browser, arrotondata a circa 10 m. Disattivabile.</td></tr>
+    <tr><td>Posizione GPS</td><td>Partenza del percorso e navigazione</td><td>Solo in memoria mentre usi l'app: non viene salvata né inviata.</td></tr>
+    <tr><td>Strade scaricate da OpenStreetMap</td><td>Non riscaricarle a ogni percorso</td><td>Cache del browser (IndexedDB), 30 giorni. Non contiene dati personali, ma rivela le zone in cui hai calcolato percorsi.</td></tr>
+  </table></div>
+  <p>Se proteggi un profilo con un PIN, i suoi dati sono cifrati (AES-GCM a 256 bit, chiave derivata dal PIN con PBKDF2-SHA256 e 600.000 iterazioni). Senza PIN chi usa il tuo telefono può aprire il profilo.</p>
+
+  <h2>Servizi esterni</h2>
+  <p>Ogni servizio riceve, come qualunque sito web, il tuo <b>indirizzo IP</b> e il tipo di browser. Motomap non invia mai cookie né l'indirizzo della pagina di provenienza (referrer).</p>
+  <div class="scroll"><table>
+    <tr><th>Servizio</th><th>Quando</th><th>Cosa riceve</th></tr>
+    <tr><td>GitHub Pages (GitHub Inc., USA)</td><td>Sempre: ospita l'app</td><td>La richiesta delle pagine e dei file dell'app. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">Informativa di GitHub</a>.</td></tr>
+    <tr><td>Overpass API, OpenStreetMap (overpass-api.de, FOSSGIS e.V., Germania; overpass.private.coffee come riserva)</td><td>Solo con il tuo consenso, quando calcoli un percorso fuori dalle città già pronte</td><td>L'area da scaricare, in celle fisse di circa 5 km: non la tua posizione esatta né la destinazione.</td></tr>
+    <tr><td>Photon (komoot GmbH, Germania)</td><td>Solo con il tuo consenso, quando cerchi un indirizzo fuori dalle aree caricate</td><td>Il testo che scrivi e il centro della mappa arrotondato a circa 10 km.</td></tr>
+    <tr><td>OpenFreeMap</td><td>Solo se attivi la mappa di base dettagliata</td><td>La zona della mappa che stai guardando.</td></tr>
+  </table></div>
+
+  <h2>Base giuridica</h2>
+  <p>I dati sul dispositivo sono trattati da te, sul tuo telefono, per usare l'app. L'invio a Overpass, Photon e OpenFreeMap si basa sul tuo <b>consenso</b> (art. 6.1.a GDPR), che dai con caselle non preselezionate e puoi revocare in qualsiasi momento in Impostazioni → Privacy. Senza consenso l'app funziona nelle città con dati già pronti.</p>
+
+  <h2>I tuoi diritti</h2>
+  <ul>
+    <li><b>Accesso e portabilità</b>: Impostazioni → Profilo → Esporta i miei dati (file JSON non cifrato: custodiscilo).</li>
+    <li><b>Rettifica</b>: modifica garage, percorsi e preferiti dall'app.</li>
+    <li><b>Cancellazione</b>: Impostazioni → Elimina questo profilo, oppure Cancella tutti i dati di Motomap da questo telefono. Puoi anche cancellare i dati del sito dalle impostazioni del browser.</li>
+    <li><b>Revoca del consenso</b> per i servizi esterni: Impostazioni → Privacy.</li>
+    <li><b>Reclamo</b> al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener noreferrer" target="_blank">garanteprivacy.it</a>) o all'autorità del tuo paese.</li>
+  </ul>
+  <p>Non conserviamo dati su nostri server, quindi non possiamo vederli né cancellarli per te: sono solo sul tuo dispositivo. Per i dati ricevuti dai servizi esterni valgono le loro informative.</p>
+
+  <h2>Sicurezza</h2>
+  <p>L'app accetta solo il proprio codice (Content Security Policy) e può collegarsi solo ai servizi elencati sopra. I dati ricevuti da OpenStreetMap e Photon sono controllati prima dell'uso. Le vulnerabilità si segnalano come indicato nel file SECURITY.md del repository.</p>
+
+  <h2>Modifiche</h2>
+  <p>Se questa informativa cambia, la data in alto viene aggiornata e, per i cambiamenti importanti, l'app te lo segnala.</p>
+  <p class="muted"><a href="./">← Torna a Motomap</a></p>
+</main>
+</body>
+</html>

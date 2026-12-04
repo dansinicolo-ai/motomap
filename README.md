@@ -2,7 +2,9 @@
 
 Navigatore per scooter, ciclomotori e moto. Calcola il percorso più veloce **tra quelli consentiti al veicolo configurato**, a quell'ora, e dice da quale fonte viene ogni regola e quanto è affidabile.
 
-Copertura dell'MVP: **solo Milano centro** (bbox 45.444–45.486 N, 9.158–9.223 E).
+Copertura: **tutto il mondo**. A Milano con dati ufficiali verificati (pacchetto città); altrove con strade e zone di OpenStreetMap scaricate al volo, solo lungo il percorso e con il consenso dell'utente. Dettagli in [docs/copertura-mondiale.md](docs/copertura-mondiale.md).
+
+Privacy e sicurezza: dati solo sul dispositivo, profili separati con PIN e cifratura, servizi esterni spenti finché l'utente non li attiva. Specifiche in [docs/sicurezza-privacy.md](docs/sicurezza-privacy.md), informativa in `public/privacy.html`.
 
 ## Cosa fa davvero
 
@@ -16,13 +18,16 @@ Copertura dell'MVP: **solo Milano centro** (bbox 45.444–45.486 N, 9.158–9.22
 | Tre modalità | Più veloce, Più semplice (meno svolte), Alternativo (niente tratti incerti né deroghe) | `src/engine/router.ts` |
 | Nessun percorso legale | Lo dice, cita la regola e indica da che ora si può passare | `src/engine/router.ts` |
 | Navigazione | Istruzioni vocali, ETA, distanza, velocità, avvisi zona a 300 m, ricalcolo automatico se fuori percorso (2 posizioni > 35 m) | `src/engine/navigator.ts` |
-| Privacy | Calcolo sul dispositivo, nessuna richiesta di rete a runtime (mappa di base esterna solo se attivata), GPS solo in navigazione, storico disattivato di default, "Cancella tutti i miei dati" | `src/app/storage.ts`, `index.html` (CSP) |
+| Copertura mondiale | Pacchetti città + celle OSM di ~5 km scaricate a richiesta da Overpass, in cache sul dispositivo; fuso orario, paese e senso di circolazione calcolati offline | `src/engine/osm-tiles.ts`, `src/engine/area.ts`, `src/app/worker.ts` |
+| Profili | Più persone sullo stesso telefono, dati separati; PIN facoltativo con cifratura AES-GCM; esporta/importa | `src/app/storage.ts` |
+| Privacy | Calcolo sul dispositivo, servizi esterni solo con consenso, nessun account online, nessun tracciamento, informativa GDPR, cancellazione dei dati | `docs/sicurezza-privacy.md`, `public/privacy.html`, `index.html` (CSP) |
 
 Livelli di affidabilità mostrati all'utente: **Verificato** (atto del Comune letto), **Dato ufficiale** (open data del Comune, con la sua data), **Fonte secondaria** (stampa, OpenStreetMap), **Incerto** (fonti in disaccordo o dato mancante). Se OpenStreetMap e il dataset ufficiale si contraddicono, il tratto è dichiarato incerto.
 
 ## Cosa NON fa (ancora)
 
-- Città diverse da Milano centro.
+- Dati ufficiali verificati fuori da Milano: altrove le regole vengono da OpenStreetMap (fonte secondaria) e le zone a basse emissioni sono indicate come incerte.
+- Percorsi oltre ~40 km in linea d'aria fuori dai pacchetti città.
 - Traffico in tempo reale: i tempi sono stime su velocità medie urbane.
 - Cantieri e chiusure temporanee, se non sono in OpenStreetMap. Nessuna segnalazione della community (prevista in v1).
 - ZTL non presenti nel dataset del Comune (il file è del 02/05/2023: manca ad esempio la ZTL Isola) e deroghe MoVe-In.
@@ -35,7 +40,7 @@ Livelli di affidabilità mostrati all'utente: **Verificato** (atto del Comune le
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 49 test: criteri di accettazione, unità, dati reali di Milano
+npm test           # 65 test: criteri di accettazione, unità, dati reali di Milano e Firenze, profili e cifratura
 npm run build      # sito statico in dist/
 ```
 

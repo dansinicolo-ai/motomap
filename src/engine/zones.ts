@@ -5,13 +5,16 @@
 //     interpretando in modo PRUDENTE il testo libero delle deroghe. Ogni interpretazione
 //     è riportata testualmente all'utente e nel report di revisione.
 import { bboxOf, type BBox, type MultiPolygon } from './geo';
-import { isActive, parseOpeningHours } from './opening-hours';
+import { isActive, needsUnknownHolidays, parseOpeningHours } from './opening-hours';
 import type { Confidence, Decision, LegalClass, Propulsion, Reason, Status, Stroke, VehicleProfile } from './types';
 import { legalClasses } from './vehicle';
+import { osmAccess } from './osm-access';
+import { localTime } from './time';
 
-export type ZoneType = 'AREA_C' | 'AREA_B' | 'ZTL' | 'AP' | 'DT' | 'DA';
+export type ZoneType = 'AREA_C' | 'AREA_B' | 'ZTL' | 'AP' | 'DT' | 'DA' | 'OSM_LTZ' | 'OSM_LEZ';
 export const ZONE_LABEL: Record<ZoneType, string> = {
   AREA_C: 'Area C', AREA_B: 'Area B', ZTL: 'ZTL', AP: 'Area pedonale', DT: 'Divieto di transito', DA: 'Corsia riservata',
+  OSM_LTZ: 'Zona a traffico limitato', OSM_LEZ: 'Zona a basse emissioni',
 };
 
 export interface Zone {
@@ -26,6 +29,8 @@ export interface Zone {
   validTo: string | null;
   sourceId: string; // fonte della geometria e delle deroghe
   bbox?: BBox;
+  /** Solo per le zone lette da OpenStreetMap (boundary=limited_traffic_zone / low_emission_zone): i tag originali. */
+  tags?: Record<string, string>;
 }
 
 export interface VehicleMatch {
@@ -138,7 +143,7 @@ export function matchVehicle(m: VehicleMatch, v: VehicleProfile): { match: Tri; 
 const BOUNDARY_MIN = 10;
 
 function ymdOf(d: Date): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(d); // YYYY-MM-DD
+  return localTime(d).ymd; // nel fuso dell'area
 }
 function inValidity(from: string | null, to: string | null, d: Date): boolean {
   const ymd = ymdOf(d);
@@ -149,7 +154,7 @@ function inValidity(from: string | null, to: string | null, d: Date): boolean {
 function scheduleState(schedule: string | null, d: Date): { active: Tri; nearSwitch: boolean } {
   if (!schedule) return { active: true, nearSwitch: false };
   const rules = parseOpeningHours(schedule);
-  if (!rules) return { active: 'unknown', nearSwitch: false };
+  if (!rules || needsUnknownHolidays(rules)) return { active: 'unknown', nearSwitch: false };
   const now = isActive(rules, d);
   const before = isActive(rules, new Date(d.getTime() - BOUNDARY_MIN * 60e3));
   const after = isActive(rules, new Date(d.getTime() + BOUNDARY_MIN * 60e3));
@@ -163,6 +168,8 @@ export function evaluateZone(z: Zone, curated: CuratedRule[], v: VehicleProfile,
   const reasons: Reason[] = [];
   if (!inValidity(z.validFrom, z.validTo, d)) return { status: 'allow', reasons };
   const label = `${ZONE_LABEL[z.type]} ${z.type.startsWith('AREA') ? '' : z.name}`.trim();
+
+  if (z.type === 'OSM_LTZ' || z.type === 'OSM_LEZ') return evaluateOsmZone(z, v, d, label);
 
   if (z.type === 'AREA_B' || z.type === 'AREA_C') {
     for (const r of curated) {
@@ -220,6 +227,41 @@ export function evaluateZone(z: Zone, curated: CuratedRule[], v: VehicleProfile,
   const verb = status === 'deny' ? 'vietata' : 'possibile divieto';
   reasons.push({ status, ruleId: z.id, zoneId: z.id, text: `${label}: ${verb} ai ${classes.map(c => CLASS_LABEL[c]).join('/')}${ord}`, confidence: ambiguous ? 'uncertain' : 'official-dataset', sourceIds: [z.sourceId], assumptions: [read.evidence, ...assumptions] });
   return { status, reasons };
+}
+
+/**
+ * Zone mappate in OpenStreetMap, usate fuori dalle città con dati ufficiali.
+ * Fonte secondaria: i tag di accesso (motor_vehicle, motorcycle, moped, anche :conditional) si leggono come per le strade.
+ * Se mancano tag di accesso o gli orari sono solo nel testo, NON indoviniamo: la zona è incerta (ZTL) o
+ * incerta per mancanza di regole sulle emissioni (LEZ).
+ */
+function evaluateOsmZone(z: Zone, v: VehicleProfile, d: Date, label: string): Decision {
+  const tags = z.tags ?? {};
+  const classes = legalClasses(v);
+  const accessKeys = ['access', 'vehicle', 'motor_vehicle', 'motorcycle', 'moped'];
+  const hasAccess = Object.keys(tags).some(k => accessKeys.includes(k.split(':')[0]));
+  const textual = [tags.description, tags.note, tags.opening_hours].filter(Boolean).join(' ');
+  const src = ['osm'];
+  if (z.type === 'OSM_LEZ' && !Object.keys(tags).some(k => /^(motorcycle|moped)(:conditional)?$/.test(k))) {
+    return combine([{ status: 'uncertain', ruleId: z.id, zoneId: z.id, text: `${label}: regole sulle emissioni non presenti nei nostri dati`, confidence: 'uncertain', sourceIds: src,
+      assumptions: ['Le zone a basse emissioni cambiano regole per classe Euro e tipo di motore: verifica sul sito del comune', ...(textual ? [`Testo in OpenStreetMap: "${textual.slice(0, 300)}"`] : [])] }]);
+  }
+  if (!hasAccess) {
+    return combine([{ status: 'uncertain', ruleId: z.id, zoneId: z.id, text: `${label}: accesso per il tuo veicolo non indicato`, confidence: 'uncertain', sourceIds: src,
+      assumptions: ['OpenStreetMap segna la zona ma non dice chi può entrare', ...(textual ? [`Testo in OpenStreetMap: "${textual.slice(0, 300)}"`] : [])] }]);
+  }
+  // Valuta con la stessa logica delle strade, una classe alla volta; se le classi divergono il risultato è incerto.
+  const per = classes.map(c => osmAccess({ ...tags, highway: 'zone' }, c, 'fwd', d));
+  let status: Status = per.every(p => p.status === per[0].status) ? per[0].status : 'uncertain';
+  const assumptions: string[] = [];
+  const hasCond = Object.keys(tags).some(k => k.endsWith(':conditional'));
+  if (status === 'deny' && !hasCond && /\d{1,2}[.:]\d{2}|\bore\b|\bhours?\b|\bdalle\b/i.test(textual)) {
+    assumptions.push(`Gli orari compaiono solo nel testo ("${textual.slice(0, 200)}"): considerata sempre attiva per prudenza`);
+  }
+  if (status === 'allow' && !per.some(p => p.reasons.length)) return { status: 'allow', reasons: [] };
+  const verb = status === 'deny' ? 'vietata' : status === 'uncertain' ? 'possibile divieto' : 'consentita';
+  return combine([{ status, ruleId: z.id, zoneId: z.id, text: `${label}: ${verb} ai ${classes.map(c => CLASS_LABEL[c]).join('/')}`, confidence: status === 'uncertain' ? 'uncertain' : 'secondary', sourceIds: src,
+    assumptions: [...per.flatMap(p => p.reasons.map(r => r.text)), ...assumptions] }]);
 }
 
 export function combine(reasons: Reason[]): Decision {
