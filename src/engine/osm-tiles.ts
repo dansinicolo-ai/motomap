@@ -123,11 +123,11 @@ export function parseOverpass(key: string, json: unknown, now = new Date()): Til
   return { key, fetchedAt: now.toISOString(), osmBase: str(j.osm3s?.timestamp_osm_base, 40) || 'sconosciuta', nodes, ways, restrictions, zones };
 }
 
-/** Unisce tratti di confine (anche spezzati in più way) in anelli chiusi [lon, lat]. */
-function ringsFromWays(parts: { lat: number; lon: number }[][]): number[][][] {
-  const segs = parts.map(p => p.filter(q => num(q?.lat) && num(q?.lon)).map(q => [r6(q.lon), r6(q.lat)])).filter(p => p.length >= 2);
-  const same = (a: number[], b: number[]) => a[0] === b[0] && a[1] === b[1];
-  const rings: number[][][] = [];
+/** Unisce tratti di confine (anche spezzati in più way) in anelli chiusi [lon, lat]. I buchi (inner) si ignorano: zona un po' più grande, per prudenza. */
+function ringsFromWays(parts: { lat: number; lon: number }[][]): [number, number][][] {
+  const segs = parts.map(p => p.filter(q => num(q?.lat) && num(q?.lon)).map(q => [r6(q.lon), r6(q.lat)] as [number, number])).filter(p => p.length >= 2);
+  const same = (a: [number, number], b: [number, number]) => a[0] === b[0] && a[1] === b[1];
+  const rings: [number, number][][] = [];
   while (segs.length) {
     let ring = segs.shift()!;
     let grown = true;

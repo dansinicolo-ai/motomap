@@ -1,0 +1,13 @@
+{
+  "note": "Pacchetti città: dati preparati e verificati in anticipo (fonti ufficiali). Fuori da questi riquadri l'app scarica le strade da OpenStreetMap a richiesta.",
+  "packs": [
+    {
+      "id": "milano",
+      "name": "Comune di Milano",
+      "bbox": [45.386, 9.04, 45.537, 9.279],
+      "ctx": { "country": "IT", "tz": "Europe/Rome", "calendar": "IT-MI", "leftHand": false },
+      "files": { "osm": "milano.osm.json", "zones": "zones-milano.json", "rules": "rules-milano.json" },
+      "attribution": "Zone: Comune di Milano/AMAT (CC BY)"
+    }
+  ]
+}

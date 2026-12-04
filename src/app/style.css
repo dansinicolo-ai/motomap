@@ -204,3 +204,11 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .model-picked:empty { display: none; }
 .model-picked { margin-bottom: 4px; }
 .credit { font-size: 11px !important; } .credit a { color: var(--text-2); }
+
+/* Profili, consensi e privacy */
+.modal.gate { z-index: 50; }
+.row.wrap { flex-wrap: wrap; }
+.row.wrap > .btn { flex: 1 1 140px; }
+.linkbtn { background: none; border: 0; padding: 0; min-height: 0; color: var(--text); text-decoration: underline; text-underline-offset: 3px; font: inherit; cursor: pointer; }
+.linkbtn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.results li.muted .linkbtn { color: var(--text); }

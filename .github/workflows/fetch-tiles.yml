@@ -1,22 +1,28 @@
 name: fetch-test-tiles
-# Scarica da Overpass alcune celle reali (Roma, Parigi, Londra, Milano, Firenze) con la query dell'app
-# e le pubblica come artifact: servono ai test della copertura mondiale.
+# Scarica da Overpass alcune celle reali (Firenze, Parigi, Londra) con la query dell'app e le salva,
+# compresse, in test/fixtures/tiles sullo stesso branch: servono ai test della copertura mondiale.
 on:
   workflow_dispatch:
   push:
     branches: [ 'claude/**' ]
-    paths: [ 'scripts/fetch-tiles.ts', 'src/engine/osm-tiles.ts', '.github/workflows/fetch-tiles.yml' ]
+    paths: [ 'scripts/fetch-tiles.ts', '.github/workflows/fetch-tiles.yml' ]
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci --no-audit --no-fund
       - run: npx tsx scripts/fetch-tiles.ts
-      - run: gzip -9 data/fixtures/tiles/*.json
-      - uses: actions/upload-artifact@v4
-        with: { name: test-tiles, path: data/fixtures/tiles, retention-days: 30 }
+      - run: gzip -9 -f test/fixtures/tiles/*.json || true
+      - name: Commit delle fixture
+        run: |
+          git config user.name "motomap-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add test/fixtures/tiles
+          git commit -m "Fixture: celle OSM reali per i test (Overpass)" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}
